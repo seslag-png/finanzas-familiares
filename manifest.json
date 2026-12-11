@@ -2,14 +2,14 @@
   "name": "Finanzas Familiares",
   "short_name": "Finanzas",
   "description": "Control de finanzas familiares en tiempo real",
-  "start_url": "/",
+  "start_url": "/finanzas-familiares/",
   "display": "standalone",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "/finanzas-familiares/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
