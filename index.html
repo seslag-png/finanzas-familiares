@@ -267,12 +267,34 @@
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.1;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: inline-block;
     }
 
     .free-money.negative {
       color: var(--danger);
+    }
+
+    .paused-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fde68a;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .paused-notice:active {
+      transform: scale(0.99);
     }
 
     .mini-stats {
@@ -380,7 +402,7 @@
 
     .subtabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -392,12 +414,13 @@
       background: transparent;
       border: none;
       color: var(--muted);
-      padding: 8px;
+      padding: 8px 4px;
       border-radius: 9px;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .subtab-btn.active {
@@ -445,6 +468,11 @@
       background: rgba(255, 255, 255, 0.02);
     }
 
+    .item-row.paused-row {
+      border-color: rgba(245, 158, 11, 0.25);
+      background: rgba(27, 39, 66, 0.75);
+    }
+
     .item-main {
       display: flex;
       flex-direction: column;
@@ -481,6 +509,7 @@
     .pill-user { background: var(--blue-soft); color: var(--blue); }
     .pill-paid { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
     .pill-due { background: var(--danger-soft); color: #fca5a5; }
+    .pill-paused { background: var(--warn-soft); color: var(--warn); }
 
     .item-right {
       display: flex;
@@ -511,6 +540,7 @@
     }
 
     .btn-pay { background: var(--accent); color: #052e16; }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245, 158, 11, 0.35); }
     .btn-purple { background: var(--purple); color: #fff; }
     .btn-secondary {
       background: var(--surface);
@@ -788,6 +818,11 @@
           </div>
           <div class="free-money" id="freeMoneyVal">$0.00</div>
 
+          <button class="paused-notice hidden" id="pausedNoticeBtn" onclick="goToPausedCommitments()">
+            <span id="pausedNoticeText">⏸ 0 compromisos pausados</span>
+            <span>Ver →</span>
+          </button>
+
           <div class="mini-stats">
             <div class="mini-stat">
               <span class="mini-stat-label">Total</span>
@@ -841,6 +876,7 @@
         <div class="subtabs">
           <button class="subtab-btn active" id="subtab-dated" onclick="setCommitTab('dated')">Con fecha</button>
           <button class="subtab-btn" id="subtab-undated" onclick="setCommitTab('undated')">Sin fecha</button>
+          <button class="subtab-btn" id="subtab-paused" onclick="setCommitTab('paused')">Pausados (0)</button>
         </div>
 
         <div class="list-card" id="commitmentsList"></div>
@@ -1042,7 +1078,7 @@
       } catch {}
     }
 
-    // Reinicia automáticamente compromisos recurrentes cuando llega un nuevo ciclo
+    // Reinicia automáticamente compromisos recurrentes activos cuando llega un nuevo ciclo
     function refreshRecurringCommitments() {
       const curMonth = currentMonthStr();
       const curToday = todayISO();
@@ -1050,7 +1086,7 @@
       const renewedTitles = [];
 
       state.commitments = (state.commitments || []).map((c) => {
-        if (c.kind !== "recurring" || !c.paid) return c;
+        if (c.paused || c.kind !== "recurring" || !c.paid) return c;
 
         const period = Math.max(1, Number(c.periodMonths || 1));
         const paidCycle = c.lastPaidCycle || "";
@@ -1170,7 +1206,13 @@
       activeCommitSubtab = tab;
       document.getElementById("subtab-dated").classList.toggle("active", tab === "dated");
       document.getElementById("subtab-undated").classList.toggle("active", tab === "undated");
+      document.getElementById("subtab-paused").classList.toggle("active", tab === "paused");
       renderCommitments();
+    }
+
+    function goToPausedCommitments() {
+      setCommitTab("paused");
+      document.getElementById("subtab-paused")?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function computeSummary() {
@@ -1180,8 +1222,11 @@
         .reduce((acc, a) => acc + Number(a.balance || 0), 0);
 
       const currentM = currentMonthStr();
+      const pausedCommitments = (state.commitments || []).filter((c) => Boolean(c.paused));
+      const pausedMoney = pausedCommitments.reduce((acc, c) => acc + Number(c.amount || 0), 0);
+
       const pendingCommitments = (state.commitments || []).filter((c) => {
-        if (c.paid) return false;
+        if (c.paused || c.paid) return false;
         if (!c.hasDate) return true;
         return (c.dueDate || "").slice(0, 7) <= currentM;
       });
@@ -1196,12 +1241,23 @@
         committedMoney,
         esencialProtected,
         freeMoney,
-        pendingCount: pendingCommitments.length
+        pendingCount: pendingCommitments.length,
+        pausedCount: pausedCommitments.length,
+        pausedMoney
       };
     }
 
     function renderDashboard() {
-      const { totalMoney, savedMoney, committedMoney, esencialProtected, freeMoney, pendingCount } = computeSummary();
+      const {
+        totalMoney,
+        savedMoney,
+        committedMoney,
+        esencialProtected,
+        freeMoney,
+        pendingCount,
+        pausedCount,
+        pausedMoney
+      } = computeSummary();
 
       const freeEl = document.getElementById("freeMoneyVal");
       freeEl.textContent = formatMoney(freeMoney);
@@ -1209,6 +1265,23 @@
 
       const badgeEl = document.getElementById("dueBadgeVal");
       badgeEl.textContent = pendingCount === 1 ? "1 pendiente" : `${pendingCount} pendientes`;
+
+      const pausedNoticeBtn = document.getElementById("pausedNoticeBtn");
+      const pausedNoticeText = document.getElementById("pausedNoticeText");
+      if (pausedCount > 0) {
+        pausedNoticeBtn.classList.remove("hidden");
+        pausedNoticeText.textContent =
+          pausedCount === 1
+            ? `⏸ 1 compromiso pausado (${formatMoney(pausedMoney)})`
+            : `⏸ ${pausedCount} compromisos pausados (${formatMoney(pausedMoney)})`;
+      } else {
+        pausedNoticeBtn.classList.add("hidden");
+      }
+
+      const subtabPaused = document.getElementById("subtab-paused");
+      if (subtabPaused) {
+        subtabPaused.textContent = `Pausados (${pausedCount})`;
+      }
 
       document.getElementById("totalMoneyVal").textContent = formatMoney(totalMoney);
       document.getElementById("committedMoneyVal").textContent = formatMoney(committedMoney);
@@ -1222,33 +1295,45 @@
     function renderCommitments() {
       const listEl = document.getElementById("commitmentsList");
       const curToday = todayISO();
-      const filtered = (state.commitments || []).filter((c) =>
-        activeCommitSubtab === "dated" ? Boolean(c.hasDate) : !c.hasDate
-      );
+
+      let filtered = [];
+      if (activeCommitSubtab === "paused") {
+        filtered = (state.commitments || []).filter((c) => Boolean(c.paused));
+      } else {
+        filtered = (state.commitments || []).filter(
+          (c) => !c.paused && (activeCommitSubtab === "dated" ? Boolean(c.hasDate) : !c.hasDate)
+        );
+      }
 
       const sorted = [...filtered].sort((a, b) => {
         if (a.paid !== b.paid) return a.paid ? 1 : -1;
         if (a.hasDate && b.hasDate) return (a.dueDate || "").localeCompare(b.dueDate || "");
+        if (a.hasDate !== b.hasDate) return a.hasDate ? -1 : 1;
         return 0;
       });
 
       if (!sorted.length) {
-        listEl.innerHTML = `<div class="empty-state">No hay compromisos ${activeCommitSubtab === "dated" ? "con fecha" : "sin fecha"}.</div>`;
+        const emptyText =
+          activeCommitSubtab === "paused"
+            ? "No hay compromisos pausados."
+            : `No hay compromisos ${activeCommitSubtab === "dated" ? "con fecha" : "sin fecha"}.`;
+        listEl.innerHTML = `<div class="empty-state">${emptyText}</div>`;
         return;
       }
 
       listEl.innerHTML = sorted
         .map((c) => {
           const kindText = c.kind === "recurring" ? `Cada ${c.periodMonths || 1} mes(es)` : "Puntual";
-          const isOverdue = !c.paid && c.hasDate && c.dueDate && c.dueDate < curToday;
+          const isOverdue = !c.paused && !c.paid && c.hasDate && c.dueDate && c.dueDate < curToday;
           const dateText = c.hasDate ? `Fecha: ${formatDMY(c.dueDate)}` : "Sin fecha fija";
 
           return `
-            <div class="item-row ${c.paid ? "paid-row" : ""}">
+            <div class="item-row ${c.paid ? "paid-row" : ""} ${c.paused ? "paused-row" : ""}">
               <div class="item-main">
                 <div class="item-title">${escapeHtml(c.title)}</div>
                 <div class="item-meta">
-                  ${c.paid ? `<span class="pill pill-paid">Pagado</span>` : ""}
+                  ${c.paused ? `<span class="pill pill-paused">Pausado</span>` : ""}
+                  ${!c.paused && c.paid ? `<span class="pill pill-paid">Pagado</span>` : ""}
                   ${isOverdue ? `<span class="pill pill-due">Vencido</span>` : ""}
                   <span>${kindText}</span>
                   <span>• ${dateText}</span>
@@ -1258,8 +1343,11 @@
                 <div class="item-amount">${formatMoney(c.amount)}</div>
                 <div class="btn-row-actions">
                   ${
-                    !c.paid
-                      ? `<button class="btn-small btn-pay" onclick="openModal('payCommitment', { id: '${c.id}' })">Pagar</button>`
+                    c.paused
+                      ? `<button class="btn-small btn-pay" onclick="resumeCommitment('${c.id}')">▶ Activar</button>`
+                      : !c.paid
+                      ? `<button class="btn-small btn-pay" onclick="openModal('payCommitment', { id: '${c.id}' })">Pagar</button>
+                         <button class="btn-small btn-warn" onclick="pauseCommitment('${c.id}')" title="Pausar compromiso">⏸</button>`
                       : `<button class="btn-small btn-secondary" onclick="undoPayCommitment('${c.id}')">Deshacer</button>`
                   }
                   <button class="btn-small btn-secondary" onclick="openModal('editCommitment', { id: '${c.id}' })" title="Editar">✎</button>
@@ -1615,7 +1703,7 @@
       } else if (mode === "commitment" || mode === "editCommitment") {
         const isEdit = mode === "editCommitment";
         const c = isEdit ? state.commitments.find((item) => item.id === extra.id) : null;
-        const hasDate = c ? c.hasDate : activeCommitSubtab === "dated";
+        const hasDate = c ? c.hasDate : activeCommitSubtab !== "undated";
         const kind = c ? c.kind : "one_time";
 
         card.innerHTML = `
@@ -1663,6 +1751,32 @@
                 ? `<button type="button" class="btn-small btn-ghost" style="color:var(--danger);" onclick="deleteCommitment('${c.id}')">Eliminar compromiso</button>`
                 : ""
             }
+          </form>
+        `;
+      } else if (mode === "resumeOneTime") {
+        const c = state.commitments.find((item) => item.id === extra.id);
+        if (!c) return;
+        card.innerHTML = `
+          <div class="modal-header">
+            <h3 class="modal-title">Reactivar: ${escapeHtml(c.title)}</h3>
+            <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
+          </div>
+          <p style="font-size:0.8rem; color:var(--muted); margin:0;">
+            La fecha anterior (<strong>${formatDMY(c.dueDate)}</strong>) ya pasó. Elige la nueva fecha para este compromiso puntual o déjalo sin fecha fija.
+          </p>
+          <form onsubmit="submitResumeOneTime(event, '${c.id}')" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field">
+              <label>¿Cómo quieres reactivarlo?</label>
+              <select class="form-control" name="hasDate" id="resumeHasDateSelect" onchange="toggleResumeDateField()">
+                <option value="yes" selected>Con nueva fecha</option>
+                <option value="no">Sin fecha fija</option>
+              </select>
+            </div>
+            <div class="field" id="resumeDueDateField">
+              <label>Nueva fecha</label>
+              <input class="form-control" type="date" name="dueDate" value="${todayISO()}" required />
+            </div>
+            <button class="btn-primary" type="submit">Activar compromiso</button>
           </form>
         `;
       } else if (mode === "payCommitment") {
@@ -1805,6 +1919,16 @@
       const pf = document.getElementById("periodField");
       if (df) df.style.display = hasDate ? "flex" : "none";
       if (pf) pf.style.display = kind === "recurring" ? "flex" : "none";
+    }
+
+    function toggleResumeDateField() {
+      const hasDate = document.getElementById("resumeHasDateSelect")?.value === "yes";
+      const df = document.getElementById("resumeDueDateField");
+      if (df) {
+        df.style.display = hasDate ? "flex" : "none";
+        const inp = df.querySelector("input[name='dueDate']");
+        if (inp) inp.required = hasDate;
+      }
     }
 
     function closeModal() {
@@ -1954,6 +2078,7 @@
             dueDate,
             kind,
             periodMonths,
+            paused: false,
             paid: false,
             lastPaidCycle: null,
             nextCycleDate: null,
@@ -1965,6 +2090,70 @@
           setCommitTab(activeCommitSubtab);
           await persistState({ message: `✓ Compromiso agregado: "${title}" (${formatMoney(amount)})`, variant: "warn" });
         }
+        flashAmounts();
+      });
+    }
+
+    async function pauseCommitment(id) {
+      const c = state.commitments.find((item) => item.id === id);
+      if (!c || c.paid || c.paused) return;
+
+      c.paused = true;
+      await persistState({
+        message: `⏸ Pausado: "${c.title}" (no descuenta del dinero libre)`,
+        variant: "warn"
+      });
+      flashAmounts();
+    }
+
+    async function resumeCommitment(id) {
+      const c = state.commitments.find((item) => item.id === id);
+      if (!c || !c.paused) return;
+
+      const curToday = todayISO();
+      const datePassed = Boolean(c.hasDate && c.dueDate && c.dueDate < curToday);
+
+      if (datePassed && c.kind === "one_time") {
+        openModal("resumeOneTime", { id: c.id });
+        return;
+      }
+
+      if (datePassed && c.kind === "recurring") {
+        c.dueDate = computeNextCycleDate(c.dueDate, c.periodMonths || 1, curToday);
+      }
+
+      c.paused = false;
+      activeCommitSubtab = c.hasDate ? "dated" : "undated";
+      setCommitTab(activeCommitSubtab);
+      await persistState({
+        message: datePassed
+          ? `▶ Activado para siguiente ciclo (${formatDMY(c.dueDate)}): "${c.title}"`
+          : `▶ Compromiso activado: "${c.title}"`
+      });
+      flashAmounts();
+    }
+
+    async function submitResumeOneTime(e, id) {
+      e.preventDefault();
+      const btn = e.target.querySelector("button[type='submit']");
+      await withSubmitGuard(btn, async () => {
+        const c = state.commitments.find((item) => item.id === id);
+        if (!c) return;
+
+        const fd = new FormData(e.target);
+        const hasDate = fd.get("hasDate") === "yes";
+        const dueDate = hasDate ? String(fd.get("dueDate") || todayISO()) : "";
+
+        c.hasDate = hasDate;
+        c.dueDate = dueDate;
+        c.paused = false;
+
+        activeCommitSubtab = hasDate ? "dated" : "undated";
+        closeModal();
+        setCommitTab(activeCommitSubtab);
+        await persistState({
+          message: `▶ Compromiso activado: "${c.title}"`
+        });
         flashAmounts();
       });
     }
@@ -1997,6 +2186,7 @@
         const curToday = todayISO();
         acc.balance = Number(acc.balance) - amount;
         c.paid = true;
+        c.paused = false;
         c.lastPaidAmount = amount;
         c.lastPaidAccountId = acc.id;
         c.lastPaidCycle = currentMonthStr();
@@ -2176,15 +2366,20 @@
     window.hideFeedback = hideFeedback;
     window.switchTab = switchTab;
     window.setCommitTab = setCommitTab;
+    window.goToPausedCommitments = goToPausedCommitments;
     window.renderHistory = renderHistory;
     window.selectUser = selectUser;
     window.selectExpenseMode = selectExpenseMode;
     window.selectEsencialOp = selectEsencialOp;
     window.toggleCommitFields = toggleCommitFields;
+    window.toggleResumeDateField = toggleResumeDateField;
     window.submitIncome = submitIncome;
     window.submitExpense = submitExpense;
     window.submitEsencialBudget = submitEsencialBudget;
     window.submitCommitment = submitCommitment;
+    window.pauseCommitment = pauseCommitment;
+    window.resumeCommitment = resumeCommitment;
+    window.submitResumeOneTime = submitResumeOneTime;
     window.deleteCommitment = deleteCommitment;
     window.submitPayCommitment = submitPayCommitment;
     window.undoPayCommitment = undoPayCommitment;
