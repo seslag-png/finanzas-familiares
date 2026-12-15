@@ -510,6 +510,7 @@
     .pill-user { background: var(--blue-soft); color: var(--blue); }
     .pill-paid { background: rgba(148, 163, 184, 0.16); color: var(--muted); }
     .pill-due { background: var(--danger-soft); color: #fca5a5; }
+    .pill-soon { background: var(--warn-soft); color: #fde68a; }
     .pill-paused { background: var(--warn-soft); color: var(--warn); }
 
     .item-right {
@@ -1001,6 +1002,15 @@
       return `${d}/${m}/${y}`;
     }
 
+    function daysBetweenISO(fromISO, toISO) {
+      if (!fromISO || !toISO) return null;
+      const [fy, fm, fd] = fromISO.split("-").map(Number);
+      const [ty, tm, td] = toISO.split("-").map(Number);
+      const a = Date.UTC(fy, fm - 1, fd);
+      const b = Date.UTC(ty, tm - 1, td);
+      return Math.round((b - a) / 86400000);
+    }
+
     function getRecentMonths(count = 3) {
       const list = [];
       const now = new Date();
@@ -1372,7 +1382,23 @@
             : c.kind === "recurring"
             ? `Cada ${c.periodMonths || 1} mes(es)`
             : "Puntual";
-          const isOverdue = !c.paused && !c.paid && c.hasDate && c.dueDate && c.dueDate < curToday;
+
+          const diffDays = !c.paused && !c.paid && c.hasDate && c.dueDate
+            ? daysBetweenISO(curToday, c.dueDate)
+            : null;
+
+          const isOverdue = diffDays !== null && diffDays < 0;
+          const isDueToday = diffDays === 0;
+          const isDueSoon = diffDays !== null && diffDays > 0 && diffDays <= 3;
+
+          const urgencyBadge = isOverdue
+            ? `<span class="pill pill-due">Vencido</span>`
+            : isDueToday
+            ? `<span class="pill pill-due">Vence hoy</span>`
+            : isDueSoon
+            ? `<span class="pill pill-soon">${diffDays === 1 ? "Vence mañana" : `Vence en ${diffDays}d`}</span>`
+            : "";
+
           const dateText = c.hasDate ? `Pago: ${formatDMY(c.dueDate)}` : "Sin fecha fija";
 
           return `
@@ -1382,7 +1408,7 @@
                 <div class="item-meta">
                   ${c.paused ? `<span class="pill pill-paused">Pausado</span>` : ""}
                   ${!c.paused && c.paid ? `<span class="pill pill-paid">Pagado</span>` : ""}
-                  ${isOverdue ? `<span class="pill pill-due">Vencido</span>` : ""}
+                  ${urgencyBadge}
                   <span>${kindText}</span>
                   <span>• ${dateText}</span>
                 </div>
@@ -1473,6 +1499,14 @@
         .join("");
     }
 
+    function canUndoHistoryItem(h) {
+      if (!h || !h.id) return false;
+      if (h.type === "income" && h.accountId) return true;
+      if ((h.type === "expense" || h.type === "esencial") && h.accountId) return true;
+      if (h.type === "transfer" && h.fromAccountId && h.toAccountId) return true;
+      return false;
+    }
+
     function renderHistory() {
       const monthFilter = document.getElementById("historyMonthFilter").value || currentMonthStr();
       const typeFilter = document.getElementById("historyTypeFilter").value || "all";
@@ -1512,6 +1546,7 @@
               const isNeutral = h.type === "transfer";
               const sign = isPos ? "+" : isNeutral ? "⇄ " : h.type === "adjust" ? "" : "-";
               const colorClass = isPos ? "pos" : isNeutral ? "" : "neg";
+              const showUndo = canUndoHistoryItem(h);
 
               return `
                 <div class="item-row">
@@ -1525,7 +1560,10 @@
                   </div>
                   <div class="item-right">
                     <div class="item-amount ${colorClass}">${sign}${formatMoney(h.amount)}</div>
-                    <button class="btn-small btn-ghost" style="color:var(--danger);" onclick="deleteHistoryItem('${h.id}')">Borrar</button>
+                    <div class="btn-row-actions">
+                      ${showUndo ? `<button class="btn-small btn-secondary" onclick="undoHistoryItem('${h.id}')">Deshacer</button>` : ""}
+                      <button class="btn-small btn-ghost" style="color:var(--danger);" onclick="deleteHistoryItem('${h.id}')">Borrar</button>
+                    </div>
                   </div>
                 </div>
               `;
@@ -1612,6 +1650,24 @@
           lastPaidAmount: null,
           lastPaidAccountId: null
         });
+      }
+    }
+
+    function reduceCreditCardCommitment(cardAcc, amount, refDateISO) {
+      const { cycleId } = getCreditCardCycleInfo(cardAcc, refDateISO || todayISO());
+      const amt = Number(amount || 0);
+      if (amt <= 0) return;
+
+      const idx = (state.commitments || []).findIndex(
+        (c) => c.isCardCycle && c.creditCardId === cardAcc.id && c.cycleId === cycleId && !c.paid
+      );
+      if (idx === -1) return;
+
+      const updatedAmt = Number((Number(state.commitments[idx].amount || 0) - amt).toFixed(2));
+      if (updatedAmt <= 0.01) {
+        state.commitments.splice(idx, 1);
+      } else {
+        state.commitments[idx].amount = updatedAmt;
       }
     }
 
@@ -2167,7 +2223,13 @@
         if (!acc || amount <= 0) return;
 
         acc.balance = Number(acc.balance) + amount;
-        pushHistory({ type: "income", title, amount, accountName: acc.name });
+        pushHistory({
+          type: "income",
+          title,
+          amount,
+          accountId: acc.id,
+          accountName: acc.name
+        });
 
         closeModal();
         await persistState({ message: `✓ Ingreso guardado: +${formatMoney(amount)} en "${title}" (${acc.name})` });
@@ -2196,6 +2258,7 @@
             type: expenseMode === "esencial" ? "esencial" : "expense",
             title,
             amount,
+            accountId: acc.id,
             accountName: `${acc.name} (Crédito)`
           });
 
@@ -2221,6 +2284,7 @@
           type: expenseMode === "esencial" ? "esencial" : "expense",
           title,
           amount,
+          accountId: acc.id,
           accountName: acc.name
         });
 
@@ -2431,6 +2495,7 @@
             type: "commitment",
             title: `Abono: ${c.title}`,
             amount,
+            accountId: acc.id,
             accountName: acc.name
           });
 
@@ -2455,6 +2520,7 @@
             type: "commitment",
             title: `Pago: ${c.title}`,
             amount,
+            accountId: acc.id,
             accountName: acc.name
           });
 
@@ -2523,6 +2589,8 @@
           type: "transfer",
           title: `${fromAcc.name} → ${toAcc.name}`,
           amount,
+          fromAccountId: fromAcc.id,
+          toAccountId: toAcc.id,
           accountName: "Movimiento interno"
         });
 
@@ -2549,6 +2617,7 @@
           type: "adjust",
           title: `${note} (${acc.name})`,
           amount: diff,
+          accountId: acc.id,
           accountName: acc.name
         });
 
@@ -2622,6 +2691,51 @@
       });
     }
 
+    async function undoHistoryItem(id) {
+      const h = (state.history || []).find((item) => item.id === id);
+      if (!h || !canUndoHistoryItem(h)) return;
+      if (!confirm(`¿Deshacer "${h.title}" (${formatMoney(h.amount)}) y revertir su efecto en los saldos?`)) return;
+
+      const amt = Number(h.amount || 0);
+
+      if (h.type === "income") {
+        const acc = state.accounts.find((a) => a.id === h.accountId);
+        if (!acc) {
+          alert("La cuenta original ya no existe; solo puedes borrar el registro del historial.");
+          return;
+        }
+        acc.balance = Number(acc.balance || 0) - amt;
+      } else if (h.type === "expense" || h.type === "esencial") {
+        const acc = state.accounts.find((a) => a.id === h.accountId);
+        if (!acc) {
+          alert("La cuenta o tarjeta original ya no existe; solo puedes borrar el registro del historial.");
+          return;
+        }
+        if (acc.type === "credit") {
+          acc.balance = Math.max(0, Number(acc.balance || 0) - amt);
+          reduceCreditCardCommitment(acc, amt, h.date || todayISO());
+        } else {
+          acc.balance = Number(acc.balance || 0) + amt;
+        }
+        if (h.type === "esencial") {
+          state.esencialBudget = Number(state.esencialBudget || 0) + amt;
+        }
+      } else if (h.type === "transfer") {
+        const fromAcc = state.accounts.find((a) => a.id === h.fromAccountId);
+        const toAcc = state.accounts.find((a) => a.id === h.toAccountId);
+        if (!fromAcc || !toAcc) {
+          alert("Alguna de las cuentas de la transferencia ya no existe; solo puedes borrar el registro del historial.");
+          return;
+        }
+        fromAcc.balance = Number(fromAcc.balance || 0) + amt;
+        toAcc.balance = Number(toAcc.balance || 0) - amt;
+      }
+
+      state.history = state.history.filter((item) => item.id !== id);
+      await persistState({ message: `✓ Deshecho: "${h.title}"`, variant: "warn" });
+      flashAmounts();
+    }
+
     async function deleteHistoryItem(id) {
       const target = state.history.find((h) => h.id === id);
       const label = target ? `"${target.title}" (${formatMoney(target.amount)})` : "este movimiento";
@@ -2670,6 +2784,7 @@
     window.submitEditAccount = submitEditAccount;
     window.deleteAccount = deleteAccount;
     window.submitAccount = submitAccount;
+    window.undoHistoryItem = undoHistoryItem;
     window.deleteHistoryItem = deleteHistoryItem;
     window.logoutApp = logoutApp;
 
