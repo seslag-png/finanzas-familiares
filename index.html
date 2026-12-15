@@ -12,7 +12,6 @@
   <link rel="apple-touch-icon" id="appleTouchIcon" href="icon.svg" />
   <title>Finanzas Familiares</title>
   <script>
-    // Genera un PNG nítido de 180x180 para el ícono de inicio en iPhone/iOS
     (function () {
       try {
         const c = document.createElement("canvas");
@@ -629,6 +628,15 @@
       background: var(--warn-soft);
     }
 
+    .helper-hint {
+      font-size: 0.74rem;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -755,7 +763,6 @@
   </style>
 </head>
 <body>
-  <!-- PANTALLA DE LOGIN -->
   <div id="loginScreen" class="login-shell">
     <div class="login-card">
       <div>
@@ -793,7 +800,6 @@
     </div>
   </div>
 
-  <!-- APP PRINCIPAL -->
   <div class="app-shell hidden" id="appShell">
     <header class="top-bar">
       <div class="date-label" id="currentDateText"></div>
@@ -812,7 +818,6 @@
     </div>
 
     <main class="content">
-      <!-- PESTAÑA CENTRAL: INICIO -->
       <section class="tab-panel active" id="tab-home">
         <div class="hero-card">
           <div class="hero-top">
@@ -885,7 +890,6 @@
         <div class="list-card" id="commitmentsList"></div>
       </section>
 
-      <!-- PESTAÑA IZQUIERDA: CUENTAS Y EFECTIVO -->
       <section class="tab-panel" id="tab-accounts">
         <div class="section-header">
           <h2 class="section-title">Cuentas y efectivo</h2>
@@ -898,7 +902,6 @@
         <div class="list-card" id="accountsList"></div>
       </section>
 
-      <!-- PESTAÑA DERECHA: HISTORIAL -->
       <section class="tab-panel" id="tab-history">
         <div class="section-header">
           <h2 class="section-title">Historial</h2>
@@ -937,7 +940,6 @@
     </nav>
   </div>
 
-  <!-- MODAL -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="closeModalOnBackdrop(event)">
     <div class="modal-card" id="modalCard"></div>
   </div>
@@ -993,7 +995,6 @@
       return todayISO().slice(0, 7);
     }
 
-    // Formato Día / Mes / Año (DD/MM/YYYY)
     function formatDMY(isoDate) {
       if (!isoDate || typeof isoDate !== "string") return "";
       const parts = isoDate.slice(0, 10).split("-");
@@ -1058,24 +1059,25 @@
     }
 
     // Calcula el ciclo de facturación y fecha límite de pago de una tarjeta de crédito
-    function getCreditCardCycleInfo(acc, refDateISO = todayISO()) {
+    // offsetMonths: 0 para el ciclo actual, 1 para el siguiente mes de corte, etc.
+    function getCreditCardCycleInfo(acc, refDateISO = todayISO(), offsetMonths = 0) {
       const cutDay = Math.max(1, Math.min(28, Number(acc.cutDay || 15)));
       const dueDay = Math.max(1, Math.min(28, Number(acc.dueDay || 5)));
       const [y, m, d] = refDateISO.split("-").map(Number);
       const mIdx = m - 1;
 
-      let cutDate;
+      let baseCutMonthOffset;
       let dueMonthOffset;
       if (d <= cutDay) {
-        cutDate = buildDateInMonth(y, mIdx, cutDay);
+        baseCutMonthOffset = 0;
         dueMonthOffset = dueDay > cutDay ? 0 : 1;
       } else {
-        cutDate = buildDateInMonth(y, mIdx + 1, cutDay);
+        baseCutMonthOffset = 1;
         dueMonthOffset = dueDay > cutDay ? 1 : 2;
       }
 
-      const [cy, cm] = cutDate.split("-").map(Number);
-      const dueDate = buildDateInMonth(cy, cm - 1 + dueMonthOffset, dueDay);
+      const cutDate = buildDateInMonth(y, mIdx + baseCutMonthOffset + offsetMonths, cutDay);
+      const dueDate = buildDateInMonth(y, mIdx + dueMonthOffset + offsetMonths, dueDay);
 
       return {
         cycleId: `${acc.id}-cut-${cutDate}`,
@@ -1128,7 +1130,6 @@
       } catch {}
     }
 
-    // Reinicia automáticamente compromisos recurrentes activos cuando llega un nuevo ciclo
     function refreshRecurringCommitments() {
       const curMonth = currentMonthStr();
       const curToday = todayISO();
@@ -1266,7 +1267,6 @@
     }
 
     function computeSummary() {
-      // Las tarjetas de crédito no suman al Total ni al Ahorrado real
       const totalMoney = (state.accounts || [])
         .filter((a) => a.type !== "credit")
         .reduce((acc, a) => acc + Number(a.balance || 0), 0);
@@ -1377,6 +1377,10 @@
 
       listEl.innerHTML = sorted
         .map((c) => {
+          const msiPart = Number(c.msiSum || 0);
+          const normalPart = Number(c.normalSum || 0);
+          const hasBreakdown = c.isCardCycle && (msiPart > 0 || normalPart > 0) && msiPart > 0 && normalPart > 0;
+
           const kindText = c.isCardCycle
             ? `Corte ${formatDMY(c.cutDate || c.dueDate)}`
             : c.kind === "recurring"
@@ -1400,6 +1404,9 @@
             : "";
 
           const dateText = c.hasDate ? `Pago: ${formatDMY(c.dueDate)}` : "Sin fecha fija";
+          const breakdownText = hasBreakdown
+            ? `<span>• MSI ${formatMoney(msiPart)} + Corte ${formatMoney(normalPart)}</span>`
+            : "";
 
           return `
             <div class="item-row ${c.paid ? "paid-row" : ""} ${c.paused ? "paused-row" : ""}">
@@ -1411,6 +1418,7 @@
                   ${urgencyBadge}
                   <span>${kindText}</span>
                   <span>• ${dateText}</span>
+                  ${breakdownText}
                 </div>
               </div>
               <div class="item-right">
@@ -1547,11 +1555,12 @@
               const sign = isPos ? "+" : isNeutral ? "⇄ " : h.type === "adjust" ? "" : "-";
               const colorClass = isPos ? "pos" : isNeutral ? "" : "neg";
               const showUndo = canUndoHistoryItem(h);
+              const msiLabel = h.msiMonths && h.msiMonths > 1 ? ` • ${h.msiMonths} MSI` : "";
 
               return `
                 <div class="item-row">
                   <div class="item-main">
-                    <div class="item-title">${escapeHtml(h.title)}</div>
+                    <div class="item-title">${escapeHtml(h.title)}${escapeHtml(msiLabel)}</div>
                     <div class="item-meta">
                       <span class="pill ${h.type === "esencial" ? "pill-esencial" : "pill-user"}">${escapeHtml(h.by || deviceUser)}</span>
                       <span>${typeBadge[h.type] || ""}</span>
@@ -1619,22 +1628,31 @@
       );
     }
 
-    function accumulateCreditCardCommitment(acc, amount, refDateISO = todayISO()) {
-      const { cycleId, cutDate, dueDate } = getCreditCardCycleInfo(acc, refDateISO);
+    // Suma un monto a un ciclo específico de tarjeta de crédito (normal o MSI)
+    function addAmountToCardCycle(acc, amount, refDateISO, offsetMonths, sourceKind = "normal") {
+      const { cycleId, cutDate, dueDate } = getCreditCardCycleInfo(acc, refDateISO, offsetMonths);
       let existing = (state.commitments || []).find(
         (c) => c.isCardCycle && c.creditCardId === acc.id && c.cycleId === cycleId && !c.paid
       );
 
+      const numAmt = Number(amount || 0);
       if (existing) {
-        existing.amount = Number(existing.amount || 0) + Number(amount || 0);
+        existing.amount = Number((Number(existing.amount || 0) + numAmt).toFixed(2));
+        if (sourceKind === "msi") {
+          existing.msiSum = Number((Number(existing.msiSum || 0) + numAmt).toFixed(2));
+        } else {
+          existing.normalSum = Number((Number(existing.normalSum || 0) + numAmt).toFixed(2));
+        }
         existing.paused = false;
         existing.dueDate = dueDate;
         existing.cutDate = cutDate;
       } else {
         state.commitments.push({
-          id: "com-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+          id: "com-" + Date.now() + "-" + offsetMonths + "-" + Math.random().toString(36).slice(2, 5),
           title: `${acc.name} (Corte ${formatDMY(cutDate)})`,
-          amount: Number(amount || 0),
+          amount: Number(numAmt.toFixed(2)),
+          msiSum: sourceKind === "msi" ? Number(numAmt.toFixed(2)) : 0,
+          normalSum: sourceKind === "msi" ? 0 : Number(numAmt.toFixed(2)),
           hasDate: true,
           dueDate,
           cutDate,
@@ -1651,23 +1669,57 @@
           lastPaidAccountId: null
         });
       }
+      return { cycleId, cutDate, dueDate, amount: Number(numAmt.toFixed(2)) };
     }
 
-    function reduceCreditCardCommitment(cardAcc, amount, refDateISO) {
-      const { cycleId } = getCreditCardCycleInfo(cardAcc, refDateISO || todayISO());
-      const amt = Number(amount || 0);
-      if (amt <= 0) return;
+    // Genera las parcialidades mensuales de MSI y las suma en el compromiso del ciclo de cada mes
+    function addCreditCardMsiInstallments(acc, totalAmount, monthsCount, refDateISO = todayISO()) {
+      const months = Math.max(2, Number(monthsCount || 3));
+      const baseInstallment = Math.floor((Number(totalAmount) * 100) / months) / 100;
+      const remainderCents = Math.round((Number(totalAmount) - baseInstallment * months) * 100);
+      const allocations = [];
 
+      for (let i = 0; i < months; i++) {
+        const extraCent = i < remainderCents ? 0.01 : 0;
+        const part = Number((baseInstallment + extraCent).toFixed(2));
+        const info = addAmountToCardCycle(acc, part, refDateISO, i, "msi");
+        allocations.push({ ...info, sourceKind: "msi" });
+      }
+      return allocations;
+    }
+
+    function revertCycleAllocations(cardAcc, allocations, refDateISO) {
+      if (Array.isArray(allocations) && allocations.length) {
+        allocations.forEach((alloc) => {
+          const amt = Number(alloc.amount || 0);
+          if (amt <= 0) return;
+          const idx = (state.commitments || []).findIndex(
+            (c) => c.isCardCycle && c.creditCardId === cardAcc.id && c.cycleId === alloc.cycleId && !c.paid
+          );
+          if (idx === -1) return;
+
+          if (alloc.sourceKind === "msi") {
+            state.commitments[idx].msiSum = Math.max(0, Number((Number(state.commitments[idx].msiSum || 0) - amt).toFixed(2)));
+          } else {
+            state.commitments[idx].normalSum = Math.max(0, Number((Number(state.commitments[idx].normalSum || 0) - amt).toFixed(2)));
+          }
+
+          const updatedAmt = Number((Number(state.commitments[idx].amount || 0) - amt).toFixed(2));
+          if (updatedAmt <= 0.01) {
+            state.commitments.splice(idx, 1);
+          } else {
+            state.commitments[idx].amount = updatedAmt;
+          }
+        });
+        return;
+      }
+
+      const { cycleId } = getCreditCardCycleInfo(cardAcc, refDateISO || todayISO(), 0);
       const idx = (state.commitments || []).findIndex(
         (c) => c.isCardCycle && c.creditCardId === cardAcc.id && c.cycleId === cycleId && !c.paid
       );
-      if (idx === -1) return;
-
-      const updatedAmt = Number((Number(state.commitments[idx].amount || 0) - amt).toFixed(2));
-      if (updatedAmt <= 0.01) {
+      if (idx !== -1) {
         state.commitments.splice(idx, 1);
-      } else {
-        state.commitments[idx].amount = updatedAmt;
       }
     }
 
@@ -1685,7 +1737,6 @@
       }
     }
 
-    // Login y sesión Firebase
     const loginScreen = document.getElementById("loginScreen");
     const appShell = document.getElementById("appShell");
     const loginForm = document.getElementById("loginForm");
@@ -1831,7 +1882,7 @@
             <h3 class="modal-title">- Registrar gasto</h3>
             <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
           </div>
-          <form onsubmit="submitExpense(event)" style="display:flex;flex-direction:column;gap:12px;">
+          <form onsubmit="submitExpense(event)" id="expenseForm" style="display:flex;flex-direction:column;gap:12px;">
             <input type="hidden" name="expenseMode" id="expenseModeInput" value="expense" />
             <div class="field">
               <label>¿De dónde sale este gasto?</label>
@@ -1847,16 +1898,39 @@
               </div>
             </div>
             <div class="field">
-              <label>Monto (MXN)</label>
-              <input class="form-control" type="number" step="0.01" min="0.01" required name="amount" placeholder="0.00" />
+              <label>Monto total del gasto (MXN)</label>
+              <input class="form-control" type="number" step="0.01" min="0.01" required name="amount" id="expenseAmountInput" placeholder="0.00" oninput="updateMsiPreview()" />
             </div>
             <div class="field">
               <label>Concepto</label>
-              <input class="form-control" type="text" required name="title" placeholder="Ej. Súper, gasolina, comida" />
+              <input class="form-control" type="text" required name="title" placeholder="Ej. Súper, gasolina, llantas, celular" />
             </div>
             <div class="field">
               <label>¿Con qué cuenta, efectivo o tarjeta pagaste?</label>
-              <select class="form-control" name="accountId" required>${accountOptionsHtml({ excludeSavings: true })}</select>
+              <select class="form-control" name="accountId" id="expenseAccountSelect" required onchange="onExpenseAccountChange()">${accountOptionsHtml({ excludeSavings: true })}</select>
+            </div>
+            <div id="creditMsiSection" style="display:none; flex-direction:column; gap:10px;">
+              <div class="field">
+                <label>Modalidad en tarjeta de crédito</label>
+                <select class="form-control" name="paymentPlan" id="paymentPlanSelect" onchange="toggleMsiMonthsField()">
+                  <option value="single">Contado / ciclo normal (1 pago)</option>
+                  <option value="msi">Meses sin Intereses (MSI)</option>
+                </select>
+              </div>
+              <div class="field" id="msiMonthsField" style="display:none;">
+                <label>¿A cuántos meses?</label>
+                <select class="form-control" name="msiMonths" id="msiMonthsSelect" onchange="updateMsiPreview()">
+                  <option value="3">3 meses</option>
+                  <option value="6" selected>6 meses</option>
+                  <option value="9">9 meses</option>
+                  <option value="12">12 meses</option>
+                  <option value="18">18 meses</option>
+                  <option value="24">24 meses</option>
+                </select>
+              </div>
+              <div class="helper-hint" id="msiPreviewHint">
+                Se sumará al compromiso del ciclo según el corte de la tarjeta.
+              </div>
             </div>
             <button class="btn-primary" type="submit">Registrar gasto</button>
           </form>
@@ -2139,6 +2213,52 @@
       backdrop.classList.add("open");
     }
 
+    function onExpenseAccountChange() {
+      const accId = document.getElementById("expenseAccountSelect")?.value;
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      const sec = document.getElementById("creditMsiSection");
+      if (!sec) return;
+      const isCredit = acc && acc.type === "credit";
+      sec.style.display = isCredit ? "flex" : "none";
+      if (!isCredit) {
+        const planSel = document.getElementById("paymentPlanSelect");
+        if (planSel) planSel.value = "single";
+        toggleMsiMonthsField();
+      } else {
+        updateMsiPreview();
+      }
+    }
+
+    function toggleMsiMonthsField() {
+      const isMsi = document.getElementById("paymentPlanSelect")?.value === "msi";
+      const box = document.getElementById("msiMonthsField");
+      if (box) box.style.display = isMsi ? "flex" : "none";
+      updateMsiPreview();
+    }
+
+    function updateMsiPreview() {
+      const hint = document.getElementById("msiPreviewHint");
+      const accId = document.getElementById("expenseAccountSelect")?.value;
+      const acc = (state.accounts || []).find((a) => a.id === accId);
+      if (!hint || !acc || acc.type !== "credit") return;
+
+      const amt = Number(document.getElementById("expenseAmountInput")?.value || 0);
+      const plan = document.getElementById("paymentPlanSelect")?.value || "single";
+      const months = Math.max(2, Number(document.getElementById("msiMonthsSelect")?.value || 6));
+
+      if (plan === "msi") {
+        const perMonth = amt > 0 ? amt / months : 0;
+        const c0 = getCreditCardCycleInfo(acc, todayISO(), 0);
+        hint.textContent =
+          amt > 0
+            ? `≈ ${formatMoney(perMonth)} al mes por ${months} meses. El 1er pago cae el ${formatDMY(c0.dueDate)} (corte ${formatDMY(c0.cutDate)}) y se suma a los gastos de cada ciclo.`
+            : `Se crearán ${months} mensualidades sumadas a los compromisos de cada ciclo de corte.`;
+      } else {
+        const c0 = getCreditCardCycleInfo(acc, todayISO(), 0);
+        hint.textContent = `Se sumará al compromiso del ciclo con corte ${formatDMY(c0.cutDate)} y pago ${formatDMY(c0.dueDate)}.`;
+      }
+    }
+
     function toggleCreditFields(selectId, containerId) {
       const isCredit = document.getElementById(selectId)?.value === "credit";
       const box = document.getElementById(containerId);
@@ -2249,22 +2369,38 @@
         if (!acc || amount <= 0) return;
 
         if (acc.type === "credit") {
+          const paymentPlan = String(fd.get("paymentPlan") || "single");
+          const msiMonths = Math.max(2, Number(fd.get("msiMonths") || 6));
+
           acc.balance = Number(acc.balance || 0) + amount;
           if (expenseMode === "esencial") {
             state.esencialBudget = Math.max(0, Number(state.esencialBudget || 0) - amount);
           }
-          accumulateCreditCardCommitment(acc, amount, todayISO());
+
+          let cycleAllocations = [];
+          if (paymentPlan === "msi") {
+            cycleAllocations = addCreditCardMsiInstallments(acc, amount, msiMonths, todayISO());
+          } else {
+            const singleAlloc = addAmountToCardCycle(acc, amount, todayISO(), 0, "normal");
+            cycleAllocations = [{ ...singleAlloc, sourceKind: "normal" }];
+          }
+
           pushHistory({
             type: expenseMode === "esencial" ? "esencial" : "expense",
             title,
             amount,
             accountId: acc.id,
-            accountName: `${acc.name} (Crédito)`
+            accountName: `${acc.name} (Crédito)`,
+            msiMonths: paymentPlan === "msi" ? msiMonths : null,
+            cycleAllocations
           });
 
           closeModal();
           await persistState({
-            message: `✓ Compra en ${acc.name}: +${formatMoney(amount)} sumados a su ciclo de pago`,
+            message:
+              paymentPlan === "msi"
+                ? `✓ ${msiMonths} MSI en ${acc.name}: mensualidades agregadas a cada ciclo`
+                : `✓ Compra en ${acc.name}: +${formatMoney(amount)} sumados al ciclo de corte`,
             variant: "warn"
           });
           flashAmounts();
@@ -2713,7 +2849,7 @@
         }
         if (acc.type === "credit") {
           acc.balance = Math.max(0, Number(acc.balance || 0) - amt);
-          reduceCreditCardCommitment(acc, amt, h.date || todayISO());
+          revertCycleAllocations(acc, h.cycleAllocations, h.date || todayISO());
         } else {
           acc.balance = Number(acc.balance || 0) + amt;
         }
@@ -2753,7 +2889,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Exponer funciones usadas en atributos onclick
     window.openModal = openModal;
     window.closeModal = closeModal;
     window.closeModalOnBackdrop = closeModalOnBackdrop;
@@ -2768,6 +2903,9 @@
     window.toggleCommitFields = toggleCommitFields;
     window.toggleResumeDateField = toggleResumeDateField;
     window.toggleCreditFields = toggleCreditFields;
+    window.onExpenseAccountChange = onExpenseAccountChange;
+    window.toggleMsiMonthsField = toggleMsiMonthsField;
+    window.updateMsiPreview = updateMsiPreview;
     window.togglePartialModeOption = togglePartialModeOption;
     window.submitIncome = submitIncome;
     window.submitExpense = submitExpense;
