@@ -274,11 +274,34 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      cursor: pointer;
     }
+    .chart-card:active { transform: scale(0.99); }
 
     .chart-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.7rem; color: var(--muted); }
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .legend-dot { width: 9px; height: 3px; border-radius: 999px; display: inline-block; }
+
+    .chart-hint { font-size: 0.68rem; color: var(--muted); margin-left: auto; }
+
+    .scrub-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .scrub-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .scrub-box span { font-size: 0.65rem; color: var(--muted); }
+    .scrub-box strong { font-size: 0.82rem; font-weight: 700; }
 
     .esencial-card {
       background: var(--surface);
@@ -420,29 +443,81 @@
     .cal-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--accent); }
     .cal-dot.due { background: #ff6961; }
     .cal-dot.paused { background: var(--warn); }
+    .cal-dot.neutral { background: var(--muted); }
 
+    /* Tarjetas bancarias */
     .bank-card {
-      background: linear-gradient(155deg, #1e1f24 0%, #151518 100%);
-      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 20px;
-      padding: 15px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 112px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
 
-    .bank-card.credit { background: linear-gradient(155deg, #1c2438 0%, #12151f 100%); border-color: rgba(10, 132, 255, 0.26); }
-    .bank-card.savings { background: linear-gradient(155deg, #14261b 0%, #101512 100%); border-color: rgba(48, 209, 88, 0.26); }
+    .bank-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,0.28) 100%);
+      pointer-events: none;
+    }
+
+    .bank-card > * { position: relative; z-index: 1; }
     .bank-card:active { transform: scale(0.99); }
 
     .bank-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .bank-name { font-size: 0.96rem; font-weight: 700; }
-    .bank-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
-    .bank-bal { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+    .bank-name { font-size: 0.98rem; font-weight: 700; color: #fff; }
+    .bank-sub { font-size: 0.72rem; color: rgba(255, 255, 255, 0.8); margin-top: 2px; }
+    .bank-bal { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
 
-    .cycle-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .card-chip {
+      width: 28px;
+      height: 20px;
+      border-radius: 5px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.18));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .bank-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bank-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .cycle-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.32); overflow: hidden; }
     .cycle-fill { height: 100%; background: var(--warn); border-radius: 999px; }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 9px;
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .preset-btn.active { border-color: var(--text); background: var(--surface-3); }
+    .preset-swatch { width: 14px; height: 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); flex-shrink: 0; }
 
     .item-row {
       display: flex;
@@ -590,7 +665,7 @@
       display: flex;
       flex-direction: column;
       gap: 13px;
-      max-height: 90dvh;
+      max-height: 92dvh;
       overflow-y: auto;
     }
 
@@ -706,7 +781,7 @@
           </div>
         </div>
 
-        <div class="chart-card">
+        <div class="chart-card" onclick="openModal('chartZoom')">
           <div class="section-header">
             <span class="section-title">Saldo del mes</span>
             <span style="font-size:0.72rem; color:var(--muted);" id="dueBadgeVal">0 pendientes</span>
@@ -714,8 +789,9 @@
           <div id="balanceChartContainer"></div>
           <div class="chart-legend">
             <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Saldo</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Umbral activos</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Activos</span>
             <span class="legend-item"><i class="legend-dot" style="background:#ff9f0a;"></i>Con pausados</span>
+            <span class="chart-hint">Toca para ampliar</span>
           </div>
         </div>
 
@@ -826,6 +902,17 @@
     const DEVICE_USER_KEY = "finanzas_familia_v4_device_user";
     const MEMBERS = ["Sebastián", "Mamá", "Papá", "Rubén"];
 
+    const CARD_COLOR_PRESETS = [
+      { id: "santander", label: "Santander", color: "#c8102e" },
+      { id: "bbva_tdd", label: "BBVA", color: "#1973b8" },
+      { id: "bbva_tdc", label: "BBVA Crédito", color: "#072146" },
+      { id: "plata", label: "Plata", color: "#ff6a00" },
+      { id: "azteca", label: "Azteca", color: "#1b8a3b" },
+      { id: "efectivo", label: "Efectivo", color: "#0f766e" },
+      { id: "nu", label: "Nu", color: "#820ad1" },
+      { id: "revolut", label: "Revolut", color: "#3f3f46" }
+    ];
+
     let activeCommitSubtab = "dated";
     let homeCommitView = "cal";
     let historyView = "cal";
@@ -835,6 +922,7 @@
     let isSubmitting = false;
     let unsubscribeDoc = null;
     let syncTimer = null;
+    let lastChartData = null;
 
     function todayISO() {
       const now = new Date();
@@ -906,6 +994,11 @@
     function formatMoney(num) {
       return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 2 }).format(Number(num) || 0);
     }
+    function formatShortMoney(num) {
+      const n = Number(num) || 0;
+      if (Math.abs(n) >= 1000) return `$${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
+      return `$${Math.round(n)}`;
+    }
     function formatDayHeader(isoDate) {
       const [y, m, d] = isoDate.split("-").map(Number);
       const weekday = new Date(y, m - 1, d).toLocaleDateString("es-MX", { weekday: "short" }).replace(".", "");
@@ -913,6 +1006,21 @@
     }
     function defaultState() {
       return { familyMembers: [...MEMBERS], esencialBudget: 0, accounts: [], commitments: [], history: [] };
+    }
+
+    function getAccountCardColor(a) {
+      if (a.cardColor && /^#[0-9a-fA-F]{6}$/.test(a.cardColor)) return a.cardColor;
+      const nm = (a.name || "").toLowerCase();
+      if (nm.includes("santander")) return "#c8102e";
+      if (nm.includes("bbva") && a.type === "credit") return "#072146";
+      if (nm.includes("bbva")) return "#1973b8";
+      if (nm.includes("plata")) return "#ff6a00";
+      if (nm.includes("azteca")) return "#1b8a3b";
+      if (nm.includes("efectivo") || a.type === "cash") return "#0f766e";
+      if (nm.includes("nu")) return "#820ad1";
+      if (nm.includes("revolut")) return "#3f3f46";
+      if (a.type === "savings") return "#166534";
+      return a.type === "credit" ? "#072146" : "#27272a";
     }
 
     let state = defaultState();
@@ -1064,7 +1172,11 @@
       const totalMoney = (state.accounts || []).filter((a) => a.type !== "credit").reduce((acc, a) => acc + Number(a.balance || 0), 0);
       const savedMoney = (state.accounts || []).filter((a) => a.type === "savings").reduce((acc, a) => acc + Number(a.balance || 0), 0);
       const currentM = currentMonthStr();
-      const pausedCommitments = (state.commitments || []).filter((c) => Boolean(c.paused));
+      const pausedCommitments = (state.commitments || []).filter((c) => {
+        if (!c.paused) return false;
+        if (!c.hasDate) return true;
+        return (c.dueDate || "").slice(0, 7) <= currentM;
+      });
       const pausedMoney = pausedCommitments.reduce((acc, c) => acc + Number(c.amount || 0), 0);
       const pendingCommitments = (state.commitments || []).filter((c) => {
         if (c.paused || c.paid) return false;
@@ -1085,8 +1197,7 @@
       };
     }
 
-    function renderBalanceChart(summary) {
-      const container = document.getElementById("balanceChartContainer");
+    function computeBalanceChartData(summary) {
       const now = new Date();
       const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
       const dayNow = now.getDate();
@@ -1107,30 +1218,120 @@
         pts[d] = Math.max(0, running);
         running -= (monthDeltas[d] || 0);
       }
+
       const series = [];
       for (let d = 1; d <= dayNow; d++) series.push(pts[d] ?? liquidNow);
 
       const refActive = Math.max(0, summary.committedMoney + summary.esencialProtected);
       const refPaused = refActive + summary.pausedMoney;
       const maxVal = Math.max(...series, refPaused, 100);
+      return { daysInMonth, dayNow, series, refActive, refPaused, maxVal };
+    }
 
-      const w = 380, h = 104, padX = 8, padY = 10;
-      const toY = (v) => h - padY - (v / maxVal) * (h - padY * 2);
-      const path = series.map((v, i) => {
-        const x = padX + (i / Math.max(1, daysInMonth - 1)) * (w - padX * 2);
-        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${toY(v).toFixed(1)}`;
-      }).join(" ");
+    function renderBalanceChart(summary) {
+      const container = document.getElementById("balanceChartContainer");
+      const data = computeBalanceChartData(summary);
+      lastChartData = data;
+      const { daysInMonth, series, refActive, refPaused, maxVal } = data;
 
+      const w = 380, h = 122, padL = 38, padR = 10, padT = 10, padB = 20;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const toX = (day) => padL + ((day - 1) / Math.max(1, daysInMonth - 1)) * plotW;
+      const toY = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      const path = series.map((v, i) => `${i === 0 ? "M" : "L"}${toX(i + 1).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
       const yAct = toY(refActive).toFixed(1);
       const yPau = toY(refPaused).toFixed(1);
+      const midVal = maxVal / 2;
+      const xTicks = [1, 10, 20, daysInMonth].filter((v, idx, arr) => arr.indexOf(v) === idx);
 
       container.innerHTML = `
         <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-label="Saldo del mes">
-          <line x1="${padX}" y1="${yPau}" x2="${w - padX}" y2="${yPau}" stroke="#ff9f0a" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85" />
-          <line x1="${padX}" y1="${yAct}" x2="${w - padX}" y2="${yAct}" stroke="#30d158" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.9" />
-          <path d="${path}" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+          <line x1="${padL}" y1="${toY(midVal).toFixed(1)}" x2="${w - padR}" y2="${toY(midVal).toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+
+          <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" fill="#8e8e93" font-size="9">${formatShortMoney(maxVal)}</text>
+          <text x="${padL - 5}" y="${toY(midVal) + 3}" text-anchor="end" fill="#8e8e93" font-size="9">${formatShortMoney(midVal)}</text>
+          <text x="${padL - 5}" y="${padT + plotH + 3}" text-anchor="end" fill="#8e8e93" font-size="9">$0</text>
+
+          ${xTicks.map((d) => `<text x="${toX(d).toFixed(1)}" y="${h - 4}" text-anchor="middle" fill="#8e8e93" font-size="9">${d}</text>`).join("")}
+
+          <line x1="${padL}" y1="${yPau}" x2="${w - padR}" y2="${yPau}" stroke="#ff9f0a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.9" />
+          <line x1="${padL}" y1="${yAct}" x2="${w - padR}" y2="${yAct}" stroke="#30d158" stroke-width="1.6" stroke-dasharray="2 2" opacity="0.95" />
+          <path d="${path}" fill="none" stroke="#0a84ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       `;
+    }
+
+    function renderZoomChartSvg(selectedDay) {
+      if (!lastChartData) return "";
+      const { daysInMonth, dayNow, series, refActive, refPaused, maxVal } = lastChartData;
+      const dSel = Math.max(1, Math.min(daysInMonth, selectedDay || dayNow));
+      const w = 380, h = 210, padL = 44, padR = 12, padT = 14, padB = 24;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const toX = (day) => padL + ((day - 1) / Math.max(1, daysInMonth - 1)) * plotW;
+      const toY = (v) => padT + plotH - (v / maxVal) * plotH;
+
+      const path = series.map((v, i) => `${i === 0 ? "M" : "L"}${toX(i + 1).toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+      const yAct = toY(refActive).toFixed(1);
+      const yPau = toY(refPaused).toFixed(1);
+      const midVal = maxVal / 2;
+      const xTicks = [1, 5, 10, 15, 20, 25, daysInMonth].filter((v, idx, arr) => v <= daysInMonth && arr.indexOf(v) === idx);
+      const cursorX = toX(dSel).toFixed(1);
+      const hasBal = dSel <= dayNow;
+      const balY = hasBal ? toY(series[dSel - 1]).toFixed(1) : null;
+
+      return `
+        <svg id="zoomChartSvg" viewBox="0 0 ${w} ${h}" width="100%" height="${h}" style="touch-action:none; display:block;">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <line x1="${padL}" y1="${toY(midVal).toFixed(1)}" x2="${w - padR}" y2="${toY(midVal).toFixed(1)}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.16)" stroke-width="1" />
+
+          <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" fill="#8e8e93" font-size="10">${formatShortMoney(maxVal)}</text>
+          <text x="${padL - 6}" y="${toY(midVal) + 3}" text-anchor="end" fill="#8e8e93" font-size="10">${formatShortMoney(midVal)}</text>
+          <text x="${padL - 6}" y="${padT + plotH + 3}" text-anchor="end" fill="#8e8e93" font-size="10">$0</text>
+          ${xTicks.map((d) => `<text x="${toX(d).toFixed(1)}" y="${h - 5}" text-anchor="middle" fill="#8e8e93" font-size="10">${d}</text>`).join("")}
+
+          <line x1="${padL}" y1="${yPau}" x2="${w - padR}" y2="${yPau}" stroke="#ff9f0a" stroke-width="2" stroke-dasharray="5 3" />
+          <line x1="${padL}" y1="${yAct}" x2="${w - padR}" y2="${yAct}" stroke="#30d158" stroke-width="2" stroke-dasharray="3 3" />
+          <path d="${path}" fill="none" stroke="#0a84ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+          <line x1="${cursorX}" y1="${padT}" x2="${cursorX}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-dasharray="2 2" />
+          ${hasBal ? `<circle cx="${cursorX}" cy="${balY}" r="4.5" fill="#0a84ff" stroke="#fff" stroke-width="1.5" />` : ""}
+          <circle cx="${cursorX}" cy="${yAct}" r="3.5" fill="#30d158" />
+          <circle cx="${cursorX}" cy="${yPau}" r="3.5" fill="#ff9f0a" />
+        </svg>
+      `;
+    }
+
+    function updateZoomScrub(clientX) {
+      const svg = document.getElementById("zoomChartSvg");
+      if (!svg || !lastChartData) return;
+      const rect = svg.getBoundingClientRect();
+      const relX = (clientX - rect.left) / Math.max(1, rect.width);
+      const w = 380, padL = 44, padR = 12;
+      const svgX = relX * w;
+      const norm = Math.max(0, Math.min(1, (svgX - padL) / (w - padL - padR)));
+      const day = Math.round(1 + norm * (lastChartData.daysInMonth - 1));
+      const wrap = document.getElementById("zoomChartWrap");
+      if (wrap) wrap.innerHTML = renderZoomChartSvg(day);
+      const bal = day <= lastChartData.dayNow ? formatMoney(lastChartData.series[day - 1]) : "—";
+      const lbl = document.getElementById("zoomDayLabel");
+      if (lbl) lbl.textContent = `Día ${day} (${formatMonthLabel(currentMonthStr())})`;
+      const sb = document.getElementById("zoomBalVal"); if (sb) sb.textContent = bal;
+      const sa = document.getElementById("zoomActVal"); if (sa) sa.textContent = formatMoney(lastChartData.refActive);
+      const sp = document.getElementById("zoomPauVal"); if (sp) sp.textContent = formatMoney(lastChartData.refPaused);
+      bindZoomEvents();
+    }
+
+    function bindZoomEvents() {
+      const svg = document.getElementById("zoomChartSvg");
+      if (!svg) return;
+      svg.onpointerdown = (e) => updateZoomScrub(e.clientX);
+      svg.onpointermove = (e) => { if (e.buttons === 1 || e.pointerType === "touch") updateZoomScrub(e.clientX); };
     }
 
     function renderEsencialArc(summary) {
@@ -1301,6 +1502,7 @@
       const typeLabel = { cash: "Efectivo", bank: "TDD / Banco", savings: "Ahorro", credit: "Crédito" };
 
       listEl.innerHTML = state.accounts.map((a) => {
+        const bg = getAccountCardColor(a);
         if (a.type === "credit") {
           const debt = Number(a.balance || 0);
           const limit = Number(a.creditLimit || 0);
@@ -1312,27 +1514,35 @@
           const toAvoidInterest = cycleCommit ? Number(cycleCommit.amount || 0) : debt;
 
           return `
-            <div class="bank-card credit" onclick="openModal('accountDetail', { id: '${a.id}' })">
+            <div class="bank-card" style="background:${bg};" onclick="openModal('accountDetail', { id: '${a.id}' })">
               <div class="bank-top">
                 <div>
                   <div class="bank-name">${escapeHtml(a.name)}</div>
                   <div class="bank-sub">Corte ${a.cutDay || 15} • Pago ${a.dueDay || 5}${limit > 0 ? ` • Disp ${formatMoney(Math.max(0, limit - debt))}` : ""}</div>
                 </div>
-                <div class="bank-bal ${debt > 0 ? "neg" : ""}">${formatMoney(debt)}</div>
+                <div class="card-chip"></div>
               </div>
+              <div class="bank-bal">${formatMoney(debt)}</div>
               <div class="cycle-track"><div class="cycle-fill" style="width:${pct}%"></div></div>
-              <div class="bank-sub">Para no pagar intereses: <strong>${formatMoney(toAvoidInterest)}</strong></div>
+              <div class="bank-bottom">
+                <div class="bank-sub">Sin intereses: <strong>${formatMoney(toAvoidInterest)}</strong></div>
+                <span class="bank-badge">TDC</span>
+              </div>
             </div>
           `;
         }
         return `
-          <div class="bank-card ${a.type === "savings" ? "savings" : ""}" onclick="openModal('accountDetail', { id: '${a.id}' })">
+          <div class="bank-card" style="background:${bg};" onclick="openModal('accountDetail', { id: '${a.id}' })">
             <div class="bank-top">
               <div>
                 <div class="bank-name">${escapeHtml(a.name)}</div>
                 <div class="bank-sub">${typeLabel[a.type] || a.type}</div>
               </div>
-              <div class="bank-bal ${a.type === "savings" ? "pos" : ""}">${formatMoney(a.balance)}</div>
+              <div class="card-chip"></div>
+            </div>
+            <div class="bank-bottom">
+              <div class="bank-bal">${formatMoney(a.balance)}</div>
+              <span class="bank-badge">${a.type === "savings" ? "Ahorro" : a.type === "cash" ? "Efectivo" : "TDD"}</span>
             </div>
           </div>
         `;
@@ -1358,8 +1568,15 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${monthFilter}-${String(d).padStart(2, "0")}`;
         const list = byDay[iso] || [];
-        const hasExpense = list.some((h) => h.type === "expense" || h.type === "esencial" || h.type === "commitment");
-        const dotClass = !list.length ? "" : hasExpense ? "due" : "";
+        let dotClass = "";
+        if (list.length) {
+          const net = list.reduce((sum, h) => {
+            if (h.type === "income") return sum + Number(h.amount || 0);
+            if (h.type === "expense" || h.type === "esencial" || h.type === "commitment") return sum - Number(h.amount || 0);
+            return sum;
+          }, 0);
+          dotClass = net > 0 ? "" : net < 0 ? "due" : "neutral";
+        }
         cells += `
           <button class="cal-day ${iso === curToday ? "today" : ""} ${iso === selectedHistoryDay ? "selected" : ""}" onclick="selectHistoryDay('${iso}')">
             <span class="cal-num">${d}</span>
@@ -1568,6 +1785,34 @@
       const card = document.getElementById("modalCard");
       const backdrop = document.getElementById("modalBackdrop");
 
+      if (mode === "chartZoom") {
+        if (!lastChartData) lastChartData = computeBalanceChartData(computeSummary());
+        const dNow = lastChartData.dayNow;
+        card.innerHTML = `
+          <div class="modal-header">
+            <h3 class="modal-title">Saldo del mes (interactivo)</h3>
+            <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
+          </div>
+          <div id="zoomDayLabel" style="font-size:0.8rem; color:var(--muted);">Día ${dNow} (${formatMonthLabel(currentMonthStr())}) • Desliza sobre la gráfica</div>
+          <div class="scrub-stats">
+            <div class="scrub-box"><span>Saldo</span><strong id="zoomBalVal" style="color:#0a84ff;">${formatMoney(lastChartData.series[dNow - 1])}</strong></div>
+            <div class="scrub-box"><span>Activos</span><strong id="zoomActVal" style="color:#30d158;">${formatMoney(lastChartData.refActive)}</strong></div>
+            <div class="scrub-box"><span>Con pausados</span><strong id="zoomPauVal" style="color:#ff9f0a;">${formatMoney(lastChartData.refPaused)}</strong></div>
+          </div>
+          <div id="zoomChartWrap" style="background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:10px;">
+            ${renderZoomChartSvg(dNow)}
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Saldo</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Activos</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#ff9f0a;"></i>Con pausados</span>
+          </div>
+        `;
+        backdrop.classList.add("open");
+        bindZoomEvents();
+        return;
+      }
+
       if (mode === "accountDetail") {
         const acc = state.accounts.find((a) => a.id === extra.id);
         if (!acc) return;
@@ -1580,7 +1825,7 @@
             <h3 class="modal-title">${escapeHtml(acc.name)}</h3>
             <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
           </div>
-          <div class="bank-bal ${acc.type === "credit" ? "neg" : acc.type === "savings" ? "pos" : ""}">${formatMoney(acc.balance)}</div>
+          <div class="bank-bal" style="color:${acc.type === "credit" ? "#ff6961" : acc.type === "savings" ? "#30d158" : "#f5f5f7"};">${formatMoney(acc.balance)}</div>
           <div class="btn-row-actions">
             <button class="btn-small btn-secondary" onclick="openModal('adjustAccount', { id: '${acc.id}' })">Cuadrar</button>
             <button class="btn-small btn-secondary" onclick="openModal('editAccount', { id: '${acc.id}' })">Editar</button>
@@ -1622,9 +1867,48 @@
         const isEdit = mode === "editAccount";
         const acc = isEdit ? state.accounts.find((a) => a.id === extra.id) : null;
         const type = acc?.type || "bank";
-        card.innerHTML = `<div class="modal-header"><h3 class="modal-title">${isEdit ? "Editar cuenta" : "Nueva cuenta"}</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="${isEdit ? `submitEditAccount(event, '${acc.id}')` : "submitAccount(event)"}" style="display:flex;flex-direction:column;gap:12px;"><div class="field"><label>Nombre</label><input class="form-control" type="text" required name="name" value="${acc ? escapeHtml(acc.name) : ""}" /></div><div class="field"><label>Tipo</label><select class="form-control" name="type" id="accTypeSel" onchange="toggleCreditFields('accTypeSel','accCreditBox')"><option value="bank" ${type === "bank" ? "selected" : ""}>TDD / Banco</option><option value="cash" ${type === "cash" ? "selected" : ""}>Efectivo</option><option value="savings" ${type === "savings" ? "selected" : ""}>Ahorro</option><option value="credit" ${type === "credit" ? "selected" : ""}>Crédito</option></select></div>${!isEdit ? `<div class="field"><label>Saldo inicial</label><input class="form-control" type="number" step="0.01" required name="balance" value="0" /></div>` : ""}<div id="accCreditBox" style="display:${type === "credit" ? "flex" : "none"};flex-direction:column;gap:10px;"><div class="field"><label>Límite</label><input class="form-control" type="number" step="0.01" min="0" name="creditLimit" value="${acc?.creditLimit || 0}" /></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div class="field"><label>Corte (1-28)</label><input class="form-control" type="number" min="1" max="28" name="cutDay" value="${acc?.cutDay || 15}" /></div><div class="field"><label>Pago (1-28)</label><input class="form-control" type="number" min="1" max="28" name="dueDay" value="${acc?.dueDay || 5}" /></div></div></div><button class="btn-primary" type="submit">Guardar</button>${isEdit ? `<button type="button" class="btn-small btn-ghost" style="color:#ff6961;" onclick="deleteAccount('${acc.id}')">Eliminar</button>` : ""}</form>`;
+        const curColor = acc ? getAccountCardColor(acc) : "#1973b8";
+        card.innerHTML = `
+          <div class="modal-header"><h3 class="modal-title">${isEdit ? "Editar cuenta" : "Nueva cuenta"}</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div>
+          <form onsubmit="${isEdit ? `submitEditAccount(event, '${acc.id}')` : "submitAccount(event)"}" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="field"><label>Nombre</label><input class="form-control" type="text" required name="name" value="${acc ? escapeHtml(acc.name) : ""}" /></div>
+            <div class="field"><label>Tipo</label><select class="form-control" name="type" id="accTypeSel" onchange="toggleCreditFields('accTypeSel','accCreditBox')"><option value="bank" ${type === "bank" ? "selected" : ""}>TDD / Banco</option><option value="cash" ${type === "cash" ? "selected" : ""}>Efectivo</option><option value="savings" ${type === "savings" ? "selected" : ""}>Ahorro</option><option value="credit" ${type === "credit" ? "selected" : ""}>Crédito</option></select></div>
+            <div class="field">
+              <label>Color de tarjeta (presets rápidos)</label>
+              <div class="preset-grid">
+                ${CARD_COLOR_PRESETS.map((p) => `<button type="button" class="preset-btn ${curColor.toLowerCase() === p.color.toLowerCase() ? "active" : ""}" onclick="pickAccountPresetColor('${p.color}', this)"><span class="preset-swatch" style="background:${p.color};"></span><span>${p.label}</span></button>`).join("")}
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:4px;">
+                <input type="color" id="accColorPicker" name="cardColor" value="${curColor}" oninput="syncAccountColorPreview(this.value)" style="width:46px; height:36px; border:none; background:transparent; cursor:pointer;" />
+                <span id="accColorHexLabel" style="font-size:0.78rem; color:var(--muted);">${curColor.toUpperCase()}</span>
+              </div>
+            </div>
+            ${!isEdit ? `<div class="field"><label>Saldo inicial</label><input class="form-control" type="number" step="0.01" required name="balance" value="0" /></div>` : ""}
+            <div id="accCreditBox" style="display:${type === "credit" ? "flex" : "none"};flex-direction:column;gap:10px;">
+              <div class="field"><label>Límite</label><input class="form-control" type="number" step="0.01" min="0" name="creditLimit" value="${acc?.creditLimit || 0}" /></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div class="field"><label>Corte (1-28)</label><input class="form-control" type="number" min="1" max="28" name="cutDay" value="${acc?.cutDay || 15}" /></div>
+                <div class="field"><label>Pago (1-28)</label><input class="form-control" type="number" min="1" max="28" name="dueDay" value="${acc?.dueDay || 5}" /></div>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit">Guardar</button>
+            ${isEdit ? `<button type="button" class="btn-small btn-ghost" style="color:#ff6961;" onclick="deleteAccount('${acc.id}')">Eliminar</button>` : ""}
+          </form>
+        `;
       }
       backdrop.classList.add("open");
+    }
+
+    function pickAccountPresetColor(hex, btnEl) {
+      const picker = document.getElementById("accColorPicker");
+      if (picker) picker.value = hex;
+      syncAccountColorPreview(hex);
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+    function syncAccountColorPreview(hex) {
+      const lbl = document.getElementById("accColorHexLabel");
+      if (lbl) lbl.textContent = String(hex || "").toUpperCase();
     }
 
     function onExpenseAccountChange() {
@@ -1865,6 +2149,7 @@
         if (!acc) return;
         acc.name = String(fd.get("name")).trim();
         acc.type = String(fd.get("type"));
+        acc.cardColor = String(fd.get("cardColor") || getAccountCardColor(acc));
         if (acc.type === "credit") {
           acc.creditLimit = Math.max(0, Number(fd.get("creditLimit") || 0));
           acc.cutDay = Math.max(1, Math.min(28, Number(fd.get("cutDay") || 15)));
@@ -1887,7 +2172,13 @@
       await withSubmitGuard(e.target.querySelector("button[type='submit']"), async () => {
         const fd = new FormData(e.target);
         const type = String(fd.get("type"));
-        const acc = { id: "acc-" + Date.now(), name: String(fd.get("name")).trim(), type, balance: Number(fd.get("balance") || 0) };
+        const acc = {
+          id: "acc-" + Date.now(),
+          name: String(fd.get("name")).trim(),
+          type,
+          cardColor: String(fd.get("cardColor") || "#1973b8"),
+          balance: Number(fd.get("balance") || 0)
+        };
         if (type === "credit") {
           acc.creditLimit = Math.max(0, Number(fd.get("creditLimit") || 0));
           acc.cutDay = Math.max(1, Math.min(28, Number(fd.get("cutDay") || 15)));
@@ -1935,7 +2226,8 @@
       submitExpense, submitEsencialBudget, submitCommitment, pauseCommitment,
       resumeCommitment, deleteCommitment, submitPayCommitment, undoPayCommitment,
       submitTransfer, submitAdjustAccount, submitEditAccount, deleteAccount,
-      submitAccount, undoHistoryItem, deleteHistoryItem, logoutApp
+      submitAccount, undoHistoryItem, deleteHistoryItem, logoutApp,
+      pickAccountPresetColor, syncAccountColorPreview
     });
 
     populateMonthFilter();
