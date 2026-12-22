@@ -64,10 +64,7 @@
       --purple-soft: rgba(191, 90, 242, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
       margin: 0;
@@ -126,19 +123,8 @@
       gap: 8px;
     }
 
-    .top-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .date-label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-    }
+    .top-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .date-label { font-size: 0.84rem; font-weight: 600; color: var(--text); white-space: nowrap; }
 
     .at-badge {
       border: 1px solid rgba(255, 159, 10, 0.35);
@@ -152,24 +138,10 @@
       white-space: nowrap;
     }
 
-    .at-badge.urgent {
-      border-color: rgba(255, 69, 58, 0.45);
-      background: var(--danger-soft);
-      color: #ff6961;
-    }
+    .at-badge.urgent { border-color: rgba(255, 69, 58, 0.45); background: var(--danger-soft); color: #ff6961; }
+    .at-badge.clear { border-color: var(--border); background: var(--surface-2); color: var(--muted); }
 
-    .at-badge.clear {
-      border-color: var(--border);
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .user-pill {
       display: flex;
@@ -211,14 +183,7 @@
     .feedback-banner.warn { border-color: rgba(255, 159, 10, 0.5); background: #2d1c05; color: #fef3c7; }
     .feedback-banner.purple { border-color: rgba(191, 90, 242, 0.5); background: #240d33; color: #f3e8ff; }
 
-    .content {
-      flex: 1;
-      padding: 14px 16px 98px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .content { flex: 1; padding: 14px 16px 98px 16px; display: flex; flex-direction: column; gap: 14px; }
     .tab-panel { display: none; flex-direction: column; gap: 14px; }
     .tab-panel.active { display: flex; }
 
@@ -229,14 +194,7 @@
       padding: 18px;
     }
 
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
     .hero-subtitle { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
 
     .coverage-pill {
@@ -251,22 +209,10 @@
     .coverage-pill.tight { background: var(--warn-soft); color: var(--warn); }
     .coverage-pill.deficit { background: var(--danger-soft); color: #ff6961; }
 
-    .free-money {
-      font-size: 2.35rem;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin-bottom: 10px;
-    }
-
+    .free-money { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 10px; }
     .free-money.negative { color: #ff6961; }
 
-    .coverage-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .coverage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
 
     .cov-box {
       background: rgba(255, 255, 255, 0.04);
@@ -330,37 +276,28 @@
       gap: 10px;
     }
 
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
-
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.7rem; color: var(--muted); }
     .legend-item { display: flex; align-items: center; gap: 5px; }
     .legend-dot { width: 9px; height: 3px; border-radius: 999px; display: inline-block; }
 
     .esencial-card {
       background: var(--surface);
       border: 1px solid rgba(191, 90, 242, 0.28);
-      border-radius: 18px;
-      padding: 13px 14px;
+      border-radius: 20px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      cursor: pointer;
     }
 
-    .esencial-title { font-size: 0.86rem; font-weight: 700; color: #e9d5ff; }
-    .esencial-sub { font-size: 0.75rem; color: var(--muted); }
-    .esencial-amount { font-size: 1.08rem; font-weight: 700; }
+    .esencial-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .esencial-title { font-size: 0.88rem; font-weight: 700; color: #e9d5ff; }
+    .esencial-sub { font-size: 0.74rem; color: var(--muted); }
+    .esencial-amount { font-size: 1.06rem; font-weight: 700; }
 
-    .actions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
+    .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
     .action-btn {
       border: 1px solid var(--border);
@@ -393,13 +330,7 @@
     .btn-expense .icon { background: var(--danger-soft); color: #ff6961; }
     .btn-commit .icon { background: var(--warn-soft); color: var(--warn); }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .section-title { font-size: 0.98rem; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
 
     .segmented {
@@ -451,7 +382,7 @@
 
     .subtab-btn.active { background: var(--surface-2); color: var(--text); }
 
-    .calendar-card {
+    .calendar-card, .day-sheet, .list-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -461,29 +392,10 @@
       gap: 10px;
     }
 
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
+    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .cal-month-label { font-size: 0.88rem; font-weight: 700; }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-    }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 0.68rem; color: var(--muted); font-weight: 600; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 
     .cal-day {
       background: var(--surface-2);
@@ -500,35 +412,37 @@
     }
 
     .cal-day.muted { opacity: 0.32; }
-    .cal-day.today { border-color: rgba(10, 132, 255, 0.7); }
+    .cal-day.today { border-color: rgba(10, 132, 255, 0.75); }
     .cal-day.selected { background: var(--surface-3); border-color: var(--text); }
 
     .cal-num { font-size: 0.78rem; font-weight: 600; line-height: 1; }
     .cal-meta { display: flex; align-items: center; gap: 3px; font-size: 0.66rem; font-weight: 700; color: var(--muted); }
-    .cal-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--warn); }
+    .cal-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--accent); }
     .cal-dot.due { background: #ff6961; }
-    .cal-dot.ok { background: var(--accent); }
-    .cal-dot.paused { background: var(--muted); }
+    .cal-dot.paused { background: var(--warn); }
 
-    .day-sheet {
-      background: var(--surface);
+    .bank-card {
+      background: linear-gradient(155deg, #1e1f24 0%, #151518 100%);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 12px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+      cursor: pointer;
     }
 
-    .list-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .bank-card.credit { background: linear-gradient(155deg, #1c2438 0%, #12151f 100%); border-color: rgba(10, 132, 255, 0.26); }
+    .bank-card.savings { background: linear-gradient(155deg, #14261b 0%, #101512 100%); border-color: rgba(48, 209, 88, 0.26); }
+    .bank-card:active { transform: scale(0.99); }
+
+    .bank-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .bank-name { font-size: 0.96rem; font-weight: 700; }
+    .bank-sub { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .bank-bal { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+
+    .cycle-track { width: 100%; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+    .cycle-fill { height: 100%; background: var(--warn); border-radius: 999px; }
 
     .item-row {
       display: flex;
@@ -541,24 +455,11 @@
       border: 1px solid rgba(255, 255, 255, 0.04);
     }
 
-    .item-row.paid-row { opacity: 0.5; background: rgba(255, 255, 255, 0.02); }
+    .item-row.paid-row { opacity: 0.52; background: rgba(255, 255, 255, 0.02); }
     .item-row.paused-row { border-color: rgba(255, 159, 10, 0.25); }
-
     .item-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .item-title { font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .item-meta { font-size: 0.72rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-
-    .cycle-track {
-      width: 100%;
-      max-width: 220px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      overflow: hidden;
-      margin-top: 3px;
-    }
-
-    .cycle-fill { height: 100%; background: var(--warn); border-radius: 999px; }
 
     .pill { font-size: 0.65rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .pill-ahorro { background: var(--accent-soft); color: var(--accent); }
@@ -589,15 +490,7 @@
     .btn-secondary { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); }
     .btn-ghost { background: transparent; color: var(--muted); padding: 4px 6px; }
 
-    .history-group-header {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 4px 2px 0 2px;
-      display: flex;
-      justify-content: space-between;
-    }
-
+    .history-group-header { font-size: 0.74rem; font-weight: 700; color: var(--muted); padding: 4px 2px 0 2px; display: flex; justify-content: space-between; }
     .filter-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .form-control {
@@ -806,100 +699,81 @@
           </button>
 
           <div class="mini-stats">
-            <div class="mini-stat">
-              <span class="mini-stat-label">Total</span>
-              <span class="mini-stat-val" id="totalMoneyVal">$0.00</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-stat-label">Comprometido</span>
-              <span class="mini-stat-val neg" id="committedMoneyVal">$0.00</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-stat-label">Esencial</span>
-              <span class="mini-stat-val purp" id="esencialMiniVal">$0.00</span>
-            </div>
-            <div class="mini-stat">
-              <span class="mini-stat-label">Ahorrado</span>
-              <span class="mini-stat-val pos" id="savedMoneyVal">$0.00</span>
-            </div>
+            <div class="mini-stat"><span class="mini-stat-label">Total</span><span class="mini-stat-val" id="totalMoneyVal">$0.00</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">Comprometido</span><span class="mini-stat-val neg" id="committedMoneyVal">$0.00</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">Esencial</span><span class="mini-stat-val purp" id="esencialMiniVal">$0.00</span></div>
+            <div class="mini-stat"><span class="mini-stat-label">Ahorrado</span><span class="mini-stat-val pos" id="savedMoneyVal">$0.00</span></div>
           </div>
         </div>
 
         <div class="chart-card">
           <div class="section-header">
-            <span class="section-title">Trayectoria de cobertura</span>
+            <span class="section-title">Saldo del mes</span>
             <span style="font-size:0.72rem; color:var(--muted);" id="dueBadgeVal">0 pendientes</span>
           </div>
-          <div id="coverageChartContainer"></div>
+          <div id="balanceChartContainer"></div>
           <div class="chart-legend">
-            <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Actual</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Sin pausados</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Saldo</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Umbral activos</span>
             <span class="legend-item"><i class="legend-dot" style="background:#ff9f0a;"></i>Con pausados</span>
           </div>
         </div>
 
-        <div class="esencial-card">
-          <div class="esencial-info">
-            <div class="esencial-title">Presupuesto esencial</div>
-            <div class="esencial-sub">Despensa y gasolina</div>
+        <div class="esencial-card" onclick="openModal('esencialBudget')">
+          <div class="esencial-left">
+            <div id="esencialArcContainer"></div>
+            <div>
+              <div class="esencial-title">Presupuesto esencial</div>
+              <div class="esencial-sub" id="esencialUsedSub">Ocupado este mes: $0.00</div>
+            </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <span class="esencial-amount" id="esencialCardVal">$0.00</span>
-            <button class="btn-small btn-purple" onclick="openModal('esencialBudget')">Ajustar</button>
+          <div style="text-align:right;">
+            <div class="esencial-amount" id="esencialCardVal">$0.00</div>
+            <div style="font-size:0.68rem; color:var(--muted);">Toca para ajustar</div>
           </div>
         </div>
 
         <div class="actions-grid">
-          <button class="action-btn btn-income" onclick="openModal('income')">
-            <span class="icon">+</span>
-            <span>Ingreso</span>
-          </button>
-          <button class="action-btn btn-expense" onclick="openModal('expense')">
-            <span class="icon">-</span>
-            <span>Gasto</span>
-          </button>
-          <button class="action-btn btn-commit" onclick="openModal('commitment')">
-            <span class="icon">!</span>
-            <span>Compromiso</span>
-          </button>
+          <button class="action-btn btn-income" onclick="openModal('income')"><span class="icon">+</span><span>Ingreso</span></button>
+          <button class="action-btn btn-expense" onclick="openModal('expense')"><span class="icon">-</span><span>Gasto</span></button>
+          <button class="action-btn btn-commit" onclick="openModal('commitment')"><span class="icon">!</span><span>Compromiso</span></button>
         </div>
 
         <div class="section-header">
           <h2 class="section-title">Compromisos</h2>
           <div class="segmented">
-            <button class="seg-btn active" id="homeView-list" onclick="setHomeCommitView('list')">Lista</button>
-            <button class="seg-btn" id="homeView-cal" onclick="setHomeCommitView('cal')">Calendario</button>
+            <button class="seg-btn" id="homeView-list" onclick="setHomeCommitView('list')">Lista</button>
+            <button class="seg-btn active" id="homeView-cal" onclick="setHomeCommitView('cal')">Calendario</button>
           </div>
         </div>
 
-        <div class="subtabs" id="homeCommitSubtabs">
+        <div class="subtabs hidden" id="homeCommitSubtabs">
           <button class="subtab-btn active" id="subtab-dated" onclick="setCommitTab('dated')">Con fecha</button>
           <button class="subtab-btn" id="subtab-undated" onclick="setCommitTab('undated')">Sin fecha</button>
           <button class="subtab-btn" id="subtab-paused" onclick="setCommitTab('paused')">Pausados (0)</button>
         </div>
 
-        <div id="homeCalendarWrap" class="hidden"></div>
-        <div class="list-card" id="commitmentsList"></div>
+        <div id="homeCalendarWrap"></div>
+        <div class="list-card hidden" id="commitmentsList"></div>
       </section>
 
       <section class="tab-panel" id="tab-accounts">
         <div class="section-header">
-          <h2 class="section-title">Cuentas y efectivo</h2>
+          <h2 class="section-title">Cuentas y tarjetas</h2>
           <div style="display:flex; gap:6px;">
             <button class="btn-small btn-secondary" onclick="openModal('transfer')">Transferir</button>
             <button class="btn-small btn-pay" onclick="openModal('account')">+ Cuenta</button>
           </div>
         </div>
-        <div class="list-card" id="accountsList"></div>
-        <div id="selectedAccountHistoryWrap" class="hidden"></div>
+        <div style="display:flex; flex-direction:column; gap:10px;" id="accountsList"></div>
       </section>
 
       <section class="tab-panel" id="tab-history">
         <div class="section-header">
           <h2 class="section-title">Historial</h2>
           <div class="segmented">
-            <button class="seg-btn active" id="histView-list" onclick="setHistoryView('list')">Lista</button>
-            <button class="seg-btn" id="histView-cal" onclick="setHistoryView('cal')">Calendario</button>
+            <button class="seg-btn" id="histView-list" onclick="setHistoryView('list')">Lista</button>
+            <button class="seg-btn active" id="histView-cal" onclick="setHistoryView('cal')">Calendario</button>
           </div>
         </div>
 
@@ -914,24 +788,15 @@
           </select>
         </div>
 
-        <div id="historyCalendarWrap" class="hidden"></div>
+        <div id="historyCalendarWrap"></div>
         <div class="list-card" id="historyList"></div>
       </section>
     </main>
 
     <nav class="bottom-nav">
-      <button class="nav-btn" id="nav-accounts" onclick="switchTab('accounts')">
-        <span class="nav-icon">🏦</span>
-        <span>Cuentas</span>
-      </button>
-      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-        <span class="nav-icon">🏠</span>
-        <span>Inicio</span>
-      </button>
-      <button class="nav-btn" id="nav-history" onclick="switchTab('history')">
-        <span class="nav-icon">🕒</span>
-        <span>Historial</span>
-      </button>
+      <button class="nav-btn" id="nav-accounts" onclick="switchTab('accounts')"><span class="nav-icon">🏦</span><span>Cuentas</span></button>
+      <button class="nav-btn active" id="nav-home" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>Inicio</span></button>
+      <button class="nav-btn" id="nav-history" onclick="switchTab('history')"><span class="nav-icon">🕒</span><span>Historial</span></button>
     </nav>
   </div>
 
@@ -941,20 +806,8 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      signOut,
-      setPersistence,
-      browserLocalPersistence
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      onSnapshot,
-      setDoc
-    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot, setDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCaCjVQv2t12IOVZ2n4reF-QI3ncmxrBd0",
@@ -974,12 +827,11 @@
     const MEMBERS = ["Sebastián", "Mamá", "Papá", "Rubén"];
 
     let activeCommitSubtab = "dated";
-    let homeCommitView = "list";
-    let historyView = "list";
+    let homeCommitView = "cal";
+    let historyView = "cal";
     let homeCalMonth = currentMonthStr();
     let selectedHomeDay = todayISO();
     let selectedHistoryDay = null;
-    let selectedAccountHistoryId = null;
     let isSubmitting = false;
     let unsubscribeDoc = null;
     let syncTimer = null;
@@ -988,34 +840,28 @@
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
     }
-
     function currentMonthStr() { return todayISO().slice(0, 7); }
-
     function formatDMY(isoDate) {
       if (!isoDate || typeof isoDate !== "string") return "";
       const [y, m, d] = isoDate.slice(0, 10).split("-");
       return (!y || !m || !d) ? isoDate : `${d}/${m}/${y}`;
     }
-
     function daysBetweenISO(fromISO, toISO) {
       if (!fromISO || !toISO) return null;
       const [fy, fm, fd] = fromISO.split("-").map(Number);
       const [ty, tm, td] = toISO.split("-").map(Number);
       return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
     }
-
     function shiftMonthStr(ym, delta) {
       const [y, m] = ym.split("-").map(Number);
       const dt = new Date(y, m - 1 + delta, 1);
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}`;
     }
-
     function formatMonthLabel(ym) {
       const [y, m] = ym.split("-").map(Number);
       const lbl = new Date(y, m - 1, 1).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
       return lbl.charAt(0).toUpperCase() + lbl.slice(1);
     }
-
     function getRecentMonths(count = 3) {
       const list = [];
       const cur = currentMonthStr();
@@ -1025,14 +871,12 @@
       }
       return list;
     }
-
     function buildDateInMonth(year, monthIndex0, day) {
       const safeDay = Math.max(1, Math.min(28, Number(day || 1)));
       const lastDay = new Date(year, monthIndex0 + 1, 0).getDate();
       const dt = new Date(year, monthIndex0, Math.min(safeDay, lastDay));
       return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
     }
-
     function addMonthsISO(dateStr, monthsToAdd) {
       const base = /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr : todayISO();
       const [y, m, d] = base.split("-").map(Number);
@@ -1040,46 +884,33 @@
       const target = new Date(y, m - 1 + monthsToAdd, Math.min(d, lastDay));
       return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, "0")}-${String(target.getDate()).padStart(2, "0")}`;
     }
-
     function computeNextCycleDate(anchorDate, periodMonths, curToday) {
       const period = Math.max(1, Number(periodMonths || 1));
       let candidate = addMonthsISO(anchorDate, period);
       let guard = 0;
-      while (candidate <= curToday && guard < 24) {
-        candidate = addMonthsISO(candidate, period);
-        guard++;
-      }
+      while (candidate <= curToday && guard < 24) { candidate = addMonthsISO(candidate, period); guard++; }
       return candidate;
     }
-
     function getCreditCardCycleInfo(acc, refDateISO = todayISO(), offsetMonths = 0) {
       const cutDay = Math.max(1, Math.min(28, Number(acc.cutDay || 15)));
       const dueDay = Math.max(1, Math.min(28, Number(acc.dueDay || 5)));
       const [y, m, d] = refDateISO.split("-").map(Number);
       const mIdx = m - 1;
       let baseCutMonthOffset, dueMonthOffset;
-      if (d <= cutDay) {
-        baseCutMonthOffset = 0;
-        dueMonthOffset = dueDay > cutDay ? 0 : 1;
-      } else {
-        baseCutMonthOffset = 1;
-        dueMonthOffset = dueDay > cutDay ? 1 : 2;
-      }
+      if (d <= cutDay) { baseCutMonthOffset = 0; dueMonthOffset = dueDay > cutDay ? 0 : 1; }
+      else { baseCutMonthOffset = 1; dueMonthOffset = dueDay > cutDay ? 1 : 2; }
       const cutDate = buildDateInMonth(y, mIdx + baseCutMonthOffset + offsetMonths, cutDay);
       const dueDate = buildDateInMonth(y, mIdx + dueMonthOffset + offsetMonths, dueDay);
       return { cycleId: `${acc.id}-cut-${cutDate}`, cutDate, dueDate };
     }
-
     function formatMoney(num) {
       return new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN", maximumFractionDigits: 2 }).format(Number(num) || 0);
     }
-
     function formatDayHeader(isoDate) {
       const [y, m, d] = isoDate.split("-").map(Number);
       const weekday = new Date(y, m - 1, d).toLocaleDateString("es-MX", { weekday: "short" }).replace(".", "");
       return `${weekday.charAt(0).toUpperCase() + weekday.slice(1)}, ${formatDMY(isoDate)}`;
     }
-
     function defaultState() {
       return { familyMembers: [...MEMBERS], esencialBudget: 0, accounts: [], commitments: [], history: [] };
     }
@@ -1088,12 +919,9 @@
     let deviceUser = loadDeviceUser();
 
     function loadDeviceUser() {
-      try {
-        const saved = localStorage.getItem(DEVICE_USER_KEY);
-        return MEMBERS.includes(saved) ? saved : "Sebastián";
-      } catch { return "Sebastián"; }
+      try { const saved = localStorage.getItem(DEVICE_USER_KEY); return MEMBERS.includes(saved) ? saved : "Sebastián"; }
+      catch { return "Sebastián"; }
     }
-
     function saveDeviceUser(name) {
       deviceUser = MEMBERS.includes(name) ? name : "Sebastián";
       try { localStorage.setItem(DEVICE_USER_KEY, deviceUser); } catch {}
@@ -1104,20 +932,15 @@
       const curToday = todayISO();
       let changed = false;
       const renewedTitles = [];
-
       state.commitments = (state.commitments || []).map((c) => {
         if (c.paused || c.kind !== "recurring" || !c.paid) return c;
         const period = Math.max(1, Number(c.periodMonths || 1));
         const paidCycle = c.lastPaidCycle || "";
         const nextDue = c.nextCycleDate || "";
-        const reachedNextDate = Boolean(nextDue && curToday >= nextDue);
-        const reachedNewMonth = !nextDue && period === 1 && paidCycle && paidCycle < curMonth;
-
-        if (reachedNextDate || reachedNewMonth) {
+        if ((nextDue && curToday >= nextDue) || (!nextDue && period === 1 && paidCycle && paidCycle < curMonth)) {
           changed = true;
           renewedTitles.push(c.title);
-          const revivedDue = c.hasDate ? (nextDue || `${curMonth}-${(c.dueDate || "01").slice(8, 10)}`) : "";
-          return { ...c, paid: false, dueDate: revivedDue, nextCycleDate: null };
+          return { ...c, paid: false, dueDate: c.hasDate ? (nextDue || `${curMonth}-${(c.dueDate || "01").slice(8, 10)}`) : "", nextCycleDate: null };
         }
         return c;
       });
@@ -1141,11 +964,8 @@
     async function syncTick(notifyRenewals = false) {
       if (!auth.currentUser) return;
       const { changed, renewedTitles } = refreshRecurringCommitments();
-      if (changed) {
-        await persistState(notifyRenewals && renewedTitles.length ? { message: `✓ Nuevo ciclo: ${renewedTitles.join(", ")}`, variant: "warn" } : null);
-      } else {
-        renderHeader();
-      }
+      if (changed) await persistState(notifyRenewals && renewedTitles.length ? { message: `✓ Nuevo ciclo: ${renewedTitles.join(", ")}`, variant: "warn" } : null);
+      else renderHeader();
     }
 
     function showFeedback(message, variant = "ok") {
@@ -1160,7 +980,6 @@
       clearTimeout(window.__fbTimer);
       window.__fbTimer = setTimeout(() => hideFeedback(), 3800);
     }
-
     function hideFeedback() { document.getElementById("feedbackBanner")?.classList.remove("show"); }
 
     function getTodayAndOverdueCommitments() {
@@ -1173,20 +992,13 @@
       const weekday = now.toLocaleDateString("es-MX", { weekday: "short" }).replace(".", "");
       document.getElementById("currentDateText").textContent = `${weekday.charAt(0).toUpperCase() + weekday.slice(1)}, ${formatDMY(todayISO())}`;
       document.getElementById("activeUserLabel").textContent = deviceUser;
-
       const urgentList = getTodayAndOverdueCommitments();
       const badge = document.getElementById("atBadgeBtn");
       const overdueCount = urgentList.filter((c) => c.dueDate < todayISO()).length;
       badge.classList.remove("urgent", "clear");
-      if (!urgentList.length) {
-        badge.classList.add("clear");
-        badge.textContent = "@ Hoy: 0";
-      } else if (overdueCount > 0) {
-        badge.classList.add("urgent");
-        badge.textContent = `@ ${urgentList.length} (${overdueCount} venc.)`;
-      } else {
-        badge.textContent = `@ Hoy: ${urgentList.length}`;
-      }
+      if (!urgentList.length) { badge.classList.add("clear"); badge.textContent = "@ Hoy: 0"; }
+      else if (overdueCount > 0) { badge.classList.add("urgent"); badge.textContent = `@ ${urgentList.length} (${overdueCount} venc.)`; }
+      else badge.textContent = `@ Hoy: ${urgentList.length}`;
     }
 
     function jumpToTodayCommitments() {
@@ -1196,7 +1008,6 @@
       selectedHomeDay = todayISO();
       syncHomeViewButtons();
       renderCommitments();
-      document.getElementById("homeCalendarWrap")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function populateMonthFilter() {
@@ -1207,10 +1018,7 @@
       if (prev && recent.some((m) => m.ym === prev)) sel.value = prev;
     }
 
-    function onHistoryFilterChange() {
-      selectedHistoryDay = null;
-      renderHistory();
-    }
+    function onHistoryFilterChange() { selectedHistoryDay = null; renderHistory(); }
 
     function switchTab(tabName) {
       document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
@@ -1228,12 +1036,7 @@
       document.getElementById("commitmentsList").classList.toggle("hidden", homeCommitView === "cal");
     }
 
-    function setHomeCommitView(view) {
-      homeCommitView = view;
-      syncHomeViewButtons();
-      renderCommitments();
-    }
-
+    function setHomeCommitView(view) { homeCommitView = view; syncHomeViewButtons(); renderCommitments(); }
     function setHistoryView(view) {
       historyView = view;
       document.getElementById("histView-list").classList.toggle("active", view === "list");
@@ -1271,53 +1074,78 @@
       const committedMoney = pendingCommitments.reduce((acc, c) => acc + Number(c.amount || 0), 0);
       const esencialProtected = Math.max(0, Number(state.esencialBudget || 0));
       const freeMoney = totalMoney - savedMoney - committedMoney - esencialProtected;
-      const covActive = freeMoney;
-      const covPaused = freeMoney - pausedMoney;
-      return { totalMoney, savedMoney, committedMoney, esencialProtected, freeMoney, covActive, covPaused, pendingCount: pendingCommitments.length, pausedCount: pausedCommitments.length, pausedMoney };
+      const esencialUsedMonth = (state.history || [])
+        .filter((h) => h.type === "esencial" && (h.date || "").startsWith(currentM))
+        .reduce((acc, h) => acc + Number(h.amount || 0), 0);
+      return {
+        totalMoney, savedMoney, committedMoney, esencialProtected, freeMoney,
+        covActive: freeMoney, covPaused: freeMoney - pausedMoney,
+        pendingCount: pendingCommitments.length, pausedCount: pausedCommitments.length, pausedMoney,
+        esencialUsedMonth
+      };
     }
 
-    function renderCoverageChart(summary) {
-      const container = document.getElementById("coverageChartContainer");
+    function renderBalanceChart(summary) {
+      const container = document.getElementById("balanceChartContainer");
       const now = new Date();
       const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
       const dayNow = now.getDate();
-      const activeThreshold = Math.max(0, summary.committedMoney + summary.esencialProtected);
-      const pausedThreshold = activeThreshold + summary.pausedMoney;
-      const liquidBase = Math.max(0, summary.totalMoney - summary.savedMoney);
+      const curM = currentMonthStr();
+      const liquidNow = Math.max(0, summary.totalMoney - summary.savedMoney);
 
-      const ptsActual = [];
-      const ptsActive = [];
-      const ptsPaused = [];
-      let maxVal = Math.max(liquidBase, pausedThreshold, 100);
+      const monthDeltas = {};
+      (state.history || []).forEach((h) => {
+        if (!(h.date || "").startsWith(curM) || h.type === "transfer") return;
+        const d = Number(h.date.slice(8, 10));
+        if (h.type === "income") monthDeltas[d] = (monthDeltas[d] || 0) + Number(h.amount || 0);
+        if (h.type === "expense" || h.type === "esencial" || h.type === "commitment") monthDeltas[d] = (monthDeltas[d] || 0) - Number(h.amount || 0);
+      });
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ratio = d / daysInMonth;
-        const progress = Math.min(1, d / Math.max(1, dayNow));
-        const actualVal = Math.max(0, liquidBase - (liquidBase - Math.max(0, summary.freeMoney + activeThreshold)) * progress * 0.45);
-        const lineActive = activeThreshold * (0.25 + 0.75 * ratio);
-        const linePaused = pausedThreshold * (0.25 + 0.75 * ratio);
-        maxVal = Math.max(maxVal, actualVal, lineActive, linePaused);
-        ptsActual.push(actualVal);
-        ptsActive.push(lineActive);
-        ptsPaused.push(linePaused);
+      const pts = [];
+      let running = liquidNow;
+      for (let d = dayNow; d >= 1; d--) {
+        pts[d] = Math.max(0, running);
+        running -= (monthDeltas[d] || 0);
       }
+      const series = [];
+      for (let d = 1; d <= dayNow; d++) series.push(pts[d] ?? liquidNow);
 
-      const w = 380, h = 112, padX = 8, padY = 10;
-      const toPath = (arr) =>
-        arr.map((val, i) => {
-          const x = padX + (i / Math.max(1, arr.length - 1)) * (w - padX * 2);
-          const y = h - padY - (val / maxVal) * (h - padY * 2);
-          return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(" ");
+      const refActive = Math.max(0, summary.committedMoney + summary.esencialProtected);
+      const refPaused = refActive + summary.pausedMoney;
+      const maxVal = Math.max(...series, refPaused, 100);
+
+      const w = 380, h = 104, padX = 8, padY = 10;
+      const toY = (v) => h - padY - (v / maxVal) * (h - padY * 2);
+      const path = series.map((v, i) => {
+        const x = padX + (i / Math.max(1, daysInMonth - 1)) * (w - padX * 2);
+        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${toY(v).toFixed(1)}`;
+      }).join(" ");
+
+      const yAct = toY(refActive).toFixed(1);
+      const yPau = toY(refPaused).toFixed(1);
 
       container.innerHTML = `
-        <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-label="Gráfica de cobertura de 3 líneas">
-          <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-          <path d="${toPath(ptsPaused)}" fill="none" stroke="#ff9f0a" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.9" />
-          <path d="${toPath(ptsActive)}" fill="none" stroke="#30d158" stroke-width="2" stroke-dasharray="2 2" />
-          <path d="${toPath(ptsActual)}" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" />
+        <svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" aria-label="Saldo del mes">
+          <line x1="${padX}" y1="${yPau}" x2="${w - padX}" y2="${yPau}" stroke="#ff9f0a" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.85" />
+          <line x1="${padX}" y1="${yAct}" x2="${w - padX}" y2="${yAct}" stroke="#30d158" stroke-width="1.5" stroke-dasharray="2 2" opacity="0.9" />
+          <path d="${path}" fill="none" stroke="#0a84ff" stroke-width="2.5" stroke-linecap="round" />
         </svg>
       `;
+    }
+
+    function renderEsencialArc(summary) {
+      const totalPool = Math.max(1, summary.esencialProtected + summary.esencialUsedMonth);
+      const ratio = Math.max(0, Math.min(1, summary.esencialProtected / totalPool));
+      const r = 18, c = 2 * Math.PI * r;
+      const dash = (ratio * c * 0.75).toFixed(1);
+      const track = (c * 0.75).toFixed(1);
+      document.getElementById("esencialArcContainer").innerHTML = `
+        <svg width="46" height="46" viewBox="0 0 46 46">
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-dasharray="${track} ${c}" stroke-linecap="round" transform="rotate(135 23 23)" />
+          <circle cx="23" cy="23" r="${r}" fill="none" stroke="#bf5af2" stroke-width="4" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(135 23 23)" />
+        </svg>
+      `;
+      document.getElementById("esencialUsedSub").textContent = `Ocupado este mes: ${formatMoney(summary.esencialUsedMonth)}`;
     }
 
     function renderDashboard() {
@@ -1328,15 +1156,9 @@
 
       const pill = document.getElementById("coveragePill");
       pill.classList.remove("tight", "deficit");
-      if (s.covActive < 0) {
-        pill.classList.add("deficit");
-        pill.textContent = "Cobertura corta";
-      } else if (s.covPaused < 0) {
-        pill.classList.add("tight");
-        pill.textContent = "Cubre activo (pausados justos)";
-      } else {
-        pill.textContent = "Cobertura OK";
-      }
+      if (s.covActive < 0) { pill.classList.add("deficit"); pill.textContent = "Cobertura corta"; }
+      else if (s.covPaused < 0) { pill.classList.add("tight"); pill.textContent = "Pausados justos"; }
+      else pill.textContent = "Cobertura OK";
 
       const covActEl = document.getElementById("covActiveVal");
       covActEl.textContent = formatMoney(s.covActive);
@@ -1351,11 +1173,8 @@
       const pausedNoticeBtn = document.getElementById("pausedNoticeBtn");
       if (s.pausedCount > 0) {
         pausedNoticeBtn.classList.remove("hidden");
-        document.getElementById("pausedNoticeText").textContent =
-          s.pausedCount === 1 ? `⏸ 1 compromiso pausado (${formatMoney(s.pausedMoney)})` : `⏸ ${s.pausedCount} compromisos pausados (${formatMoney(s.pausedMoney)})`;
-      } else {
-        pausedNoticeBtn.classList.add("hidden");
-      }
+        document.getElementById("pausedNoticeText").textContent = s.pausedCount === 1 ? `⏸ 1 pausado (${formatMoney(s.pausedMoney)})` : `⏸ ${s.pausedCount} pausados (${formatMoney(s.pausedMoney)})`;
+      } else pausedNoticeBtn.classList.add("hidden");
 
       document.getElementById("subtab-paused").textContent = `Pausados (${s.pausedCount})`;
       document.getElementById("totalMoneyVal").textContent = formatMoney(s.totalMoney);
@@ -1364,21 +1183,24 @@
       document.getElementById("savedMoneyVal").textContent = formatMoney(s.savedMoney);
       document.getElementById("esencialCardVal").textContent = formatMoney(s.esencialProtected);
 
-      renderCoverageChart(s);
+      renderBalanceChart(s);
+      renderEsencialArc(s);
       syncHomeViewButtons();
       renderCommitments();
+    }
+
+    function priorityDotClass(list, curToday) {
+      if (list.some((c) => !c.paused && !c.paid && c.dueDate <= curToday)) return "due";
+      if (list.some((c) => c.paused)) return "paused";
+      return "";
     }
 
     function commitmentRowHtml(c) {
       const curToday = todayISO();
       const diffDays = !c.paused && !c.paid && c.hasDate && c.dueDate ? daysBetweenISO(curToday, c.dueDate) : null;
-      const urgencyBadge = diffDays !== null && diffDays < 0
-        ? `<span class="pill pill-due">Vencido</span>`
-        : diffDays === 0
-        ? `<span class="pill pill-due">Hoy</span>`
-        : diffDays !== null && diffDays <= 3
-        ? `<span class="pill pill-soon">${diffDays}d</span>`
-        : "";
+      const urgencyBadge = diffDays !== null && diffDays < 0 ? `<span class="pill pill-due">Vencido</span>`
+        : diffDays === 0 ? `<span class="pill pill-due">Hoy</span>`
+        : diffDays !== null && diffDays <= 3 ? `<span class="pill pill-soon">${diffDays}d</span>` : "";
       const kindText = c.isCardCycle ? `Corte ${formatDMY(c.cutDate || c.dueDate)}` : c.kind === "recurring" ? `Cada ${c.periodMonths || 1}m` : "Puntual";
       return `
         <div class="item-row ${c.paid ? "paid-row" : ""} ${c.paused ? "paused-row" : ""}">
@@ -1396,11 +1218,8 @@
             <div class="item-amount">${formatMoney(c.amount)}</div>
             <div class="btn-row-actions">
               ${
-                c.paused
-                  ? `<button class="btn-small btn-pay" onclick="resumeCommitment('${c.id}')">▶</button>`
-                  : !c.paid
-                  ? `<button class="btn-small btn-pay" onclick="openModal('payCommitment', { id: '${c.id}' })">Pagar</button>
-                     <button class="btn-small btn-warn" onclick="pauseCommitment('${c.id}')">⏸</button>`
+                c.paused ? `<button class="btn-small btn-pay" onclick="resumeCommitment('${c.id}')">▶</button>`
+                  : !c.paid ? `<button class="btn-small btn-pay" onclick="openModal('payCommitment', { id: '${c.id}' })">Pagar</button><button class="btn-small btn-warn" onclick="pauseCommitment('${c.id}')">⏸</button>`
                   : `<button class="btn-small btn-secondary" onclick="undoPayCommitment('${c.id}')">Deshacer</button>`
               }
               <button class="btn-small btn-secondary" onclick="openModal('editCommitment', { id: '${c.id}' })">✎</button>
@@ -1429,9 +1248,7 @@
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${homeCalMonth}-${String(d).padStart(2, "0")}`;
         const list = byDay[iso] || [];
-        const hasDue = list.some((c) => !c.paused && !c.paid && c.dueDate <= curToday);
-        const hasPending = list.some((c) => !c.paused && !c.paid);
-        const dotClass = hasDue ? "due" : hasPending ? "" : list.length ? "ok" : "";
+        const dotClass = list.length ? priorityDotClass(list, curToday) : "";
         cells += `
           <button class="cal-day ${iso === curToday ? "today" : ""} ${iso === selectedHomeDay ? "selected" : ""}" onclick="selectHomeDay('${iso}')">
             <span class="cal-num">${d}</span>
@@ -1456,57 +1273,30 @@
             <span class="section-title">${formatDayHeader(selectedHomeDay)}</span>
             <button class="btn-small btn-pay" onclick="openModal('commitment', { presetDate: '${selectedHomeDay}' })">+ Compromiso</button>
           </div>
-          ${dayItems.length ? dayItems.map(commitmentRowHtml).join("") : `<div class="empty-state">Sin compromisos este día. Usa <strong>+ Compromiso</strong> para agendar.</div>`}
+          ${dayItems.length ? dayItems.map(commitmentRowHtml).join("") : `<div class="empty-state">Sin compromisos este día.</div>`}
         </div>
       `;
     }
 
-    function shiftHomeCalendar(delta) {
-      homeCalMonth = shiftMonthStr(homeCalMonth, delta);
-      selectedHomeDay = `${homeCalMonth}-01`;
-      renderHomeCalendar();
-    }
-
-    function selectHomeDay(iso) {
-      selectedHomeDay = iso;
-      renderHomeCalendar();
-    }
+    function shiftHomeCalendar(delta) { homeCalMonth = shiftMonthStr(homeCalMonth, delta); selectedHomeDay = `${homeCalMonth}-01`; renderHomeCalendar(); }
+    function selectHomeDay(iso) { selectedHomeDay = iso; renderHomeCalendar(); }
 
     function renderCommitments() {
-      if (homeCommitView === "cal") {
-        renderHomeCalendar();
-        return;
-      }
-
+      if (homeCommitView === "cal") { renderHomeCalendar(); return; }
       const listEl = document.getElementById("commitmentsList");
-      const curToday = todayISO();
       let filtered = activeCommitSubtab === "paused"
         ? (state.commitments || []).filter((c) => Boolean(c.paused))
         : (state.commitments || []).filter((c) => !c.paused && (activeCommitSubtab === "dated" ? Boolean(c.hasDate) : !c.hasDate));
-
-      const sorted = [...filtered].sort((a, b) => {
-        if (a.paid !== b.paid) return a.paid ? 1 : -1;
-        if (a.hasDate && b.hasDate) return (a.dueDate || "").localeCompare(b.dueDate || "");
-        return a.hasDate ? -1 : 1;
-      });
-
-      if (!sorted.length) {
-        listEl.innerHTML = `<div class="empty-state">No hay compromisos en esta vista.</div>`;
-        return;
-      }
-      listEl.innerHTML = sorted.map(commitmentRowHtml).join("");
+      const sorted = [...filtered].sort((a, b) => (a.paid !== b.paid ? (a.paid ? 1 : -1) : (a.dueDate || "").localeCompare(b.dueDate || "")));
+      listEl.innerHTML = sorted.length ? sorted.map(commitmentRowHtml).join("") : `<div class="empty-state">Sin compromisos en esta vista.</div>`;
     }
 
     function renderAccounts() {
       const listEl = document.getElementById("accountsList");
-      const histWrap = document.getElementById("selectedAccountHistoryWrap");
-
       if (!state.accounts || !state.accounts.length) {
-        listEl.innerHTML = `<div class="empty-state">Sin cuentas registradas. Toca <strong>+ Cuenta</strong>.</div>`;
-        histWrap.classList.add("hidden");
+        listEl.innerHTML = `<div class="list-card"><div class="empty-state">Sin cuentas registradas. Toca <strong>+ Cuenta</strong>.</div></div>`;
         return;
       }
-
       const curToday = todayISO();
       const typeLabel = { cash: "Efectivo", bank: "TDD / Banco", savings: "Ahorro", credit: "Crédito" };
 
@@ -1514,93 +1304,39 @@
         if (a.type === "credit") {
           const debt = Number(a.balance || 0);
           const limit = Number(a.creditLimit || 0);
-          const cutD = Number(a.cutDay || 15);
-          const dueD = Number(a.dueDay || 5);
           const cycle = getCreditCardCycleInfo(a, curToday, 0);
-          const totalSpan = Math.max(1, daysBetweenISO(cycle.cutDate, cycle.dueDate) || 20);
-          const elapsed = Math.max(0, Math.min(totalSpan, daysBetweenISO(cycle.cutDate, curToday) || 0));
-          const pct = Math.round((elapsed / totalSpan) * 100);
+          const span = Math.max(1, daysBetweenISO(cycle.cutDate, cycle.dueDate) || 20);
+          const elapsed = Math.max(0, Math.min(span, daysBetweenISO(cycle.cutDate, curToday) || 0));
+          const pct = Math.round((elapsed / span) * 100);
           const cycleCommit = (state.commitments || []).find((c) => c.isCardCycle && c.creditCardId === a.id && !c.paid);
           const toAvoidInterest = cycleCommit ? Number(cycleCommit.amount || 0) : debt;
 
           return `
-            <div class="item-row">
-              <div class="item-main">
-                <div class="item-title">${escapeHtml(a.name)}</div>
-                <div class="item-meta">
-                  <span class="pill pill-credit">TDC</span>
-                  <span>Corte ${cutD} • Pago ${dueD}</span>
-                  ${limit > 0 ? `<span>• Disp ${formatMoney(Math.max(0, limit - debt))}</span>` : ""}
+            <div class="bank-card credit" onclick="openModal('accountDetail', { id: '${a.id}' })">
+              <div class="bank-top">
+                <div>
+                  <div class="bank-name">${escapeHtml(a.name)}</div>
+                  <div class="bank-sub">Corte ${a.cutDay || 15} • Pago ${a.dueDay || 5}${limit > 0 ? ` • Disp ${formatMoney(Math.max(0, limit - debt))}` : ""}</div>
                 </div>
-                <div class="cycle-track"><div class="cycle-fill" style="width:${pct}%"></div></div>
-                <div class="item-meta"><span>Sin intereses: ${formatMoney(toAvoidInterest)}</span></div>
+                <div class="bank-bal ${debt > 0 ? "neg" : ""}">${formatMoney(debt)}</div>
               </div>
-              <div class="item-right">
-                <div class="item-amount ${debt > 0 ? "neg" : ""}">${formatMoney(debt)}</div>
-                <div class="btn-row-actions">
-                  <button class="btn-small btn-secondary" onclick="openModal('adjustAccount', { id: '${a.id}' })">Cuadrar</button>
-                  <button class="btn-small btn-secondary" onclick="openModal('editAccount', { id: '${a.id}' })">✎</button>
-                </div>
-              </div>
+              <div class="cycle-track"><div class="cycle-fill" style="width:${pct}%"></div></div>
+              <div class="bank-sub">Para no pagar intereses: <strong>${formatMoney(toAvoidInterest)}</strong></div>
             </div>
           `;
         }
-
-        const isSelected = selectedAccountHistoryId === a.id;
         return `
-          <div class="item-row">
-            <div class="item-main">
-              <div class="item-title">${escapeHtml(a.name)}</div>
-              <div class="item-meta">
-                ${a.type === "savings" ? `<span class="pill pill-ahorro">Ahorro</span>` : ""}
-                <span>${typeLabel[a.type] || a.type}</span>
+          <div class="bank-card ${a.type === "savings" ? "savings" : ""}" onclick="openModal('accountDetail', { id: '${a.id}' })">
+            <div class="bank-top">
+              <div>
+                <div class="bank-name">${escapeHtml(a.name)}</div>
+                <div class="bank-sub">${typeLabel[a.type] || a.type}</div>
               </div>
-            </div>
-            <div class="item-right">
-              <div class="item-amount ${a.type === "savings" ? "pos" : ""}">${formatMoney(a.balance)}</div>
-              <div class="btn-row-actions">
-                <button class="btn-small ${isSelected ? "btn-pay" : "btn-secondary"}" onclick="toggleAccountHistory('${a.id}')">Movs</button>
-                <button class="btn-small btn-secondary" onclick="openModal('adjustAccount', { id: '${a.id}' })">Cuadrar</button>
-                <button class="btn-small btn-secondary" onclick="openModal('editAccount', { id: '${a.id}' })">✎</button>
-              </div>
+              <div class="bank-bal ${a.type === "savings" ? "pos" : ""}">${formatMoney(a.balance)}</div>
             </div>
           </div>
         `;
       }).join("");
-
-      const acc = (state.accounts || []).find((a) => a.id === selectedAccountHistoryId && a.type !== "credit");
-      if (!acc) {
-        histWrap.classList.add("hidden");
-        return;
-      }
-
-      const tx = (state.history || [])
-        .filter((h) => h.accountId === acc.id || h.fromAccountId === acc.id || h.toAccountId === acc.id)
-        .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-        .slice(0, 12);
-
-      histWrap.classList.remove("hidden");
-      histWrap.innerHTML = `
-        <div class="list-card">
-          <div class="section-header">
-            <span class="section-title">Historial ${escapeHtml(acc.name)}</span>
-            <button class="btn-small btn-ghost" onclick="toggleAccountHistory(null)">Cerrar</button>
-          </div>
-          ${
-            tx.length
-              ? tx.map((h) => {
-                  const isIn = h.type === "income" || h.toAccountId === acc.id || (h.type === "adjust" && h.amount > 0);
-                  return `<div class="item-row"><div class="item-main"><div class="item-title">${escapeHtml(h.title)}</div><div class="item-meta"><span>${formatDMY(h.date)}</span><span>• ${escapeHtml(h.by || "")}</span></div></div><div class="item-amount ${isIn ? "pos" : "neg"}">${isIn ? "+" : "-"}${formatMoney(h.amount)}</div></div>`;
-                }).join("")
-              : `<div class="empty-state">Sin movimientos registrados en esta tarjeta.</div>`
-          }
-        </div>
-      `;
-    }
-
-    function toggleAccountHistory(accId) {
-      selectedAccountHistoryId = selectedAccountHistoryId === accId ? null : accId;
-      renderAccounts();
     }
 
     function renderHistoryCalendar(monthFilter, memberFilter) {
@@ -1615,20 +1351,19 @@
         .filter((h) => memberFilter === "all" || h.by === memberFilter);
 
       const byDay = {};
-      items.forEach((h) => {
-        if (!byDay[h.date]) byDay[h.date] = [];
-        byDay[h.date].push(h);
-      });
+      items.forEach((h) => { if (!byDay[h.date]) byDay[h.date] = []; byDay[h.date].push(h); });
 
       let cells = "";
       for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day muted"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const iso = `${monthFilter}-${String(d).padStart(2, "0")}`;
         const list = byDay[iso] || [];
+        const hasExpense = list.some((h) => h.type === "expense" || h.type === "esencial" || h.type === "commitment");
+        const dotClass = !list.length ? "" : hasExpense ? "due" : "";
         cells += `
           <button class="cal-day ${iso === curToday ? "today" : ""} ${iso === selectedHistoryDay ? "selected" : ""}" onclick="selectHistoryDay('${iso}')">
             <span class="cal-num">${d}</span>
-            <span class="cal-meta">${list.length ? `<span>${list.length}</span><i class="cal-dot ok"></i>` : ""}</span>
+            <span class="cal-meta">${list.length ? `<span>${list.length}</span><i class="cal-dot ${dotClass}"></i>` : ""}</span>
           </button>
         `;
       }
@@ -1645,10 +1380,7 @@
       `;
     }
 
-    function selectHistoryDay(iso) {
-      selectedHistoryDay = iso;
-      renderHistory();
-    }
+    function selectHistoryDay(iso) { selectedHistoryDay = iso; renderHistory(); }
 
     function canUndoHistoryItem(h) {
       if (!h || !h.id) return false;
@@ -1662,7 +1394,6 @@
       const monthFilter = document.getElementById("historyMonthFilter").value || currentMonthStr();
       const memberFilter = document.getElementById("historyMemberFilter").value || "all";
       const listEl = document.getElementById("historyList");
-
       if (historyView === "cal") renderHistoryCalendar(monthFilter, memberFilter);
 
       const items = (state.history || [])
@@ -1671,25 +1402,16 @@
         .filter((h) => (historyView === "cal" && selectedHistoryDay ? h.date === selectedHistoryDay : true))
         .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0) || (b.date || "").localeCompare(a.date || ""));
 
-      if (!items.length) {
-        listEl.innerHTML = `<div class="empty-state">Sin movimientos con ese filtro.</div>`;
-        return;
-      }
+      if (!items.length) { listEl.innerHTML = `<div class="empty-state">Sin movimientos con ese filtro.</div>`; return; }
 
       const groups = {};
-      items.forEach((item) => {
-        if (!groups[item.date]) groups[item.date] = [];
-        groups[item.date].push(item);
-      });
-
+      items.forEach((item) => { if (!groups[item.date]) groups[item.date] = []; groups[item.date].push(item); });
       const typeBadge = { income: "Ingreso", expense: "Variable", esencial: "Esencial", commitment: "Compromiso", transfer: "Transferencia", adjust: "Cuadre" };
 
       listEl.innerHTML = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map((dateKey) => {
         const rows = groups[dateKey].map((h) => {
           const isPos = h.type === "income" || (h.type === "adjust" && h.amount > 0);
           const isNeutral = h.type === "transfer";
-          const sign = isPos ? "+" : isNeutral ? "⇄ " : h.type === "adjust" ? "" : "-";
-          const colorClass = isPos ? "pos" : isNeutral ? "" : "neg";
           return `
             <div class="item-row">
               <div class="item-main">
@@ -1701,7 +1423,7 @@
                 </div>
               </div>
               <div class="item-right">
-                <div class="item-amount ${colorClass}">${sign}${formatMoney(h.amount)}</div>
+                <div class="item-amount ${isPos ? "pos" : isNeutral ? "" : "neg"}">${isPos ? "+" : isNeutral ? "⇄ " : h.type === "adjust" ? "" : "-"}${formatMoney(h.amount)}</div>
                 <div class="btn-row-actions">
                   ${canUndoHistoryItem(h) ? `<button class="btn-small btn-secondary" onclick="undoHistoryItem('${h.id}')">Deshacer</button>` : ""}
                   <button class="btn-small btn-ghost" style="color:#ff6961;" onclick="deleteHistoryItem('${h.id}')">Borrar</button>
@@ -1714,12 +1436,7 @@
       }).join("");
     }
 
-    function renderAll() {
-      renderHeader();
-      renderDashboard();
-      renderAccounts();
-      renderHistory();
-    }
+    function renderAll() { renderHeader(); renderDashboard(); renderAccounts(); renderHistory(); }
 
     function accountOptionsHtml(opts = {}) {
       const { selectedId = "", excludeSavings = false, excludeCredit = false, placeholder = "-- Selecciona una cuenta --" } = opts;
@@ -1737,9 +1454,7 @@
         existing.amount = Number((Number(existing.amount || 0) + numAmt).toFixed(2));
         if (sourceKind === "msi") existing.msiSum = Number((Number(existing.msiSum || 0) + numAmt).toFixed(2));
         else existing.normalSum = Number((Number(existing.normalSum || 0) + numAmt).toFixed(2));
-        existing.paused = false;
-        existing.dueDate = dueDate;
-        existing.cutDate = cutDate;
+        existing.paused = false; existing.dueDate = dueDate; existing.cutDate = cutDate;
       } else {
         state.commitments.push({
           id: "com-" + Date.now() + "-" + offsetMonths + "-" + Math.random().toString(36).slice(2, 5),
@@ -1773,6 +1488,8 @@
           const amt = Number(alloc.amount || 0);
           const idx = (state.commitments || []).findIndex((c) => c.isCardCycle && c.creditCardId === cardAcc.id && c.cycleId === alloc.cycleId && !c.paid);
           if (idx === -1) return;
+          if (alloc.sourceKind === "msi") state.commitments[idx].msiSum = Math.max(0, Number((Number(state.commitments[idx].msiSum || 0) - amt).toFixed(2)));
+          else state.commitments[idx].normalSum = Math.max(0, Number((Number(state.commitments[idx].normalSum || 0) - amt).toFixed(2)));
           const updatedAmt = Number((Number(state.commitments[idx].amount || 0) - amt).toFixed(2));
           if (updatedAmt <= 0.01) state.commitments.splice(idx, 1);
           else state.commitments[idx].amount = updatedAmt;
@@ -1805,10 +1522,8 @@
       loginError.textContent = "";
       if (!loginMemberSelect.value) { loginError.textContent = "Selecciona quién eres antes de entrar."; return; }
       saveDeviceUser(loginMemberSelect.value);
-      try {
-        await setPersistence(auth, browserLocalPersistence);
-        await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value);
-      } catch { loginError.textContent = "No se pudo iniciar sesión. Verifica correo o contraseña."; }
+      try { await setPersistence(auth, browserLocalPersistence); await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginPassword.value); }
+      catch { loginError.textContent = "No se pudo iniciar sesión. Verifica correo o contraseña."; }
     });
 
     async function logoutApp() {
@@ -1838,23 +1553,12 @@
     function startRealtimeSync() {
       if (unsubscribeDoc) unsubscribeDoc();
       unsubscribeDoc = onSnapshot(FAMILY_DOC_REF, async (snap) => {
-        if (!snap.exists()) {
-          state = defaultState();
-          await setDoc(FAMILY_DOC_REF, state);
-        } else {
+        if (!snap.exists()) { state = defaultState(); await setDoc(FAMILY_DOC_REF, state); }
+        else {
           const data = snap.data();
-          state = {
-            ...defaultState(),
-            ...data,
-            accounts: Array.isArray(data.accounts) ? data.accounts : [],
-            commitments: Array.isArray(data.commitments) ? data.commitments : [],
-            history: Array.isArray(data.history) ? data.history : []
-          };
+          state = { ...defaultState(), ...data, accounts: Array.isArray(data.accounts) ? data.accounts : [], commitments: Array.isArray(data.commitments) ? data.commitments : [], history: Array.isArray(data.history) ? data.history : [] };
           const { changed, renewedTitles } = refreshRecurringCommitments();
-          if (changed) {
-            await persistState(renewedTitles.length ? { message: `✓ Nuevo ciclo: ${renewedTitles.join(", ")}`, variant: "warn" } : null);
-            return;
-          }
+          if (changed) { await persistState(renewedTitles.length ? { message: `✓ Nuevo ciclo: ${renewedTitles.join(", ")}`, variant: "warn" } : null); return; }
         }
         renderAll();
       });
@@ -1864,34 +1568,45 @@
       const card = document.getElementById("modalCard");
       const backdrop = document.getElementById("modalBackdrop");
 
-      if (mode === "user") {
+      if (mode === "accountDetail") {
+        const acc = state.accounts.find((a) => a.id === extra.id);
+        if (!acc) return;
+        const tx = (state.history || [])
+          .filter((h) => h.accountId === acc.id || h.fromAccountId === acc.id || h.toAccountId === acc.id)
+          .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+          .slice(0, 18);
+        card.innerHTML = `
+          <div class="modal-header">
+            <h3 class="modal-title">${escapeHtml(acc.name)}</h3>
+            <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
+          </div>
+          <div class="bank-bal ${acc.type === "credit" ? "neg" : acc.type === "savings" ? "pos" : ""}">${formatMoney(acc.balance)}</div>
+          <div class="btn-row-actions">
+            <button class="btn-small btn-secondary" onclick="openModal('adjustAccount', { id: '${acc.id}' })">Cuadrar</button>
+            <button class="btn-small btn-secondary" onclick="openModal('editAccount', { id: '${acc.id}' })">Editar</button>
+          </div>
+          <div class="section-title">Movimientos</div>
+          ${tx.length ? tx.map((h) => {
+            const isIn = h.type === "income" || h.toAccountId === acc.id || (h.type === "adjust" && h.amount > 0);
+            return `<div class="item-row"><div class="item-main"><div class="item-title">${escapeHtml(h.title)}${h.msiMonths > 1 ? ` • ${h.msiMonths} MSI` : ""}</div><div class="item-meta"><span>${formatDMY(h.date)}</span><span>• ${escapeHtml(h.by || "")}</span></div></div><div class="item-amount ${isIn ? "pos" : "neg"}">${isIn ? "+" : "-"}${formatMoney(h.amount)}</div></div>`;
+          }).join("") : `<div class="empty-state">Sin movimientos en esta cuenta.</div>`}
+        `;
+      } else if (mode === "user") {
         card.innerHTML = `<div class="modal-header"><h3 class="modal-title">Perfil en este celular</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><div style="display:flex;flex-direction:column;gap:8px;">${MEMBERS.map((m) => `<button class="btn-small ${m === deviceUser ? "btn-pay" : "btn-secondary"}" style="padding:11px;font-size:0.86rem;" onclick="selectUser('${escapeHtml(m)}')">${escapeHtml(m)}</button>`).join("")}</div>`;
       } else if (mode === "income") {
         card.innerHTML = `<div class="modal-header"><h3 class="modal-title">+ Registrar ingreso</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="submitIncome(event)" style="display:flex;flex-direction:column;gap:12px;"><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" /></div><div class="field"><label>Concepto</label><input class="form-control" type="text" required name="title" /></div><div class="field"><label>Cuenta</label><select class="form-control" name="accountId" required>${accountOptionsHtml({ excludeCredit: true })}</select></div><button class="btn-primary" type="submit">Guardar ingreso</button></form>`;
       } else if (mode === "expense") {
         card.innerHTML = `<div class="modal-header"><h3 class="modal-title">- Registrar gasto</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="submitExpense(event)" style="display:flex;flex-direction:column;gap:12px;"><input type="hidden" name="expenseMode" id="expenseModeInput" value="expense" /><div class="type-toggle-grid"><div class="type-choice selected-var" id="choice-var" onclick="selectExpenseMode('expense')"><strong>Variable</strong><span>Dinero libre o TDC</span></div><div class="type-choice" id="choice-esc" onclick="selectExpenseMode('esencial')"><strong>Esencial</strong><span>${formatMoney(state.esencialBudget)}</span></div></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" id="expenseAmountInput" oninput="updateMsiPreview()" /></div><div class="field"><label>Concepto</label><input class="form-control" type="text" required name="title" /></div><div class="field"><label>Cuenta / Tarjeta</label><select class="form-control" name="accountId" id="expenseAccountSelect" required onchange="onExpenseAccountChange()">${accountOptionsHtml({ excludeSavings: true })}</select></div><div id="creditMsiSection" style="display:none;flex-direction:column;gap:10px;"><div class="field"><label>Plan TDC</label><select class="form-control" name="paymentPlan" id="paymentPlanSelect" onchange="toggleMsiMonthsField()"><option value="single">Contado (1 ciclo)</option><option value="msi">MSI</option></select></div><div class="field" id="msiMonthsField" style="display:none;"><label>Meses</label><select class="form-control" name="msiMonths" id="msiMonthsSelect" onchange="updateMsiPreview()"><option value="3">3</option><option value="6" selected>6</option><option value="9">9</option><option value="12">12</option><option value="18">18</option><option value="24">24</option></select></div><div class="helper-hint" id="msiPreviewHint"></div></div><button class="btn-primary" type="submit">Registrar gasto</button></form>`;
       } else if (mode === "esencialBudget") {
-        card.innerHTML = `<div class="modal-header"><h3 class="modal-title">Presupuesto esencial</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="submitEsencialBudget(event)" style="display:flex;flex-direction:column;gap:12px;"><input type="hidden" name="opMode" id="esencialOpInput" value="add" /><div class="type-toggle-grid"><div class="type-choice selected-add" id="choice-add" onclick="selectEsencialOp('add')"><strong>Sumar (+)</strong><span>Apartar</span></div><div class="type-choice" id="choice-sub" onclick="selectEsencialOp('sub')"><strong>Restar (-)</strong><span>Liberar</span></div></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" /></div><button class="btn-primary" type="submit">Aplicar</button></form>`;
+        const used = computeSummary().esencialUsedMonth;
+        card.innerHTML = `<div class="modal-header"><h3 class="modal-title">Presupuesto esencial</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><div class="helper-hint">Disponible: <strong>${formatMoney(state.esencialBudget)}</strong> • Ocupado este mes: <strong>${formatMoney(used)}</strong></div><form onsubmit="submitEsencialBudget(event)" style="display:flex;flex-direction:column;gap:12px;"><input type="hidden" name="opMode" id="esencialOpInput" value="add" /><div class="type-toggle-grid"><div class="type-choice selected-add" id="choice-add" onclick="selectEsencialOp('add')"><strong>Sumar (+)</strong><span>Apartar</span></div><div class="type-choice" id="choice-sub" onclick="selectEsencialOp('sub')"><strong>Restar (-)</strong><span>Liberar</span></div></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" /></div><button class="btn-primary" type="submit">Aplicar</button></form>`;
       } else if (mode === "commitment" || mode === "editCommitment") {
         const isEdit = mode === "editCommitment";
         const c = isEdit ? state.commitments.find((item) => item.id === extra.id) : null;
         const presetDate = extra.presetDate || todayISO();
         const hasDate = c ? c.hasDate : Boolean(extra.presetDate) || activeCommitSubtab !== "undated";
         const kind = c ? c.kind : "one_time";
-
-        card.innerHTML = `
-          <div class="modal-header"><h3 class="modal-title">${isEdit ? "Editar compromiso" : "Nuevo compromiso"}</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div>
-          <form onsubmit="submitCommitment(event, '${c ? c.id : ""}')" style="display:flex;flex-direction:column;gap:12px;">
-            <div class="field"><label>Concepto</label><input class="form-control" type="text" required name="title" value="${c ? escapeHtml(c.title) : ""}" /></div>
-            <div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" value="${c ? c.amount : ""}" /></div>
-            <div class="field"><label>¿Tiene fecha definida?</label><select class="form-control" name="hasDate" id="hasDateSelect" onchange="toggleCommitFields()"><option value="yes" ${hasDate ? "selected" : ""}>Sí, con fecha</option><option value="no" ${!hasDate ? "selected" : ""}>Sin fecha</option></select></div>
-            <div class="field" id="dueDateField" style="display:${hasDate ? "flex" : "none"};"><label>Fecha</label><input class="form-control" type="date" name="dueDate" value="${c?.dueDate || presetDate}" /></div>
-            <div class="field"><label>Recurrencia</label><select class="form-control" name="kind" id="commitKindSelect" onchange="toggleCommitFields()"><option value="one_time" ${kind === "one_time" ? "selected" : ""}>Puntual</option><option value="recurring" ${kind === "recurring" ? "selected" : ""}>Recurrente</option></select></div>
-            <div class="field" id="periodField" style="display:${kind === "recurring" ? "flex" : "none"};"><label>Periodicidad</label><select class="form-control" name="periodMonths"><option value="1" ${c?.periodMonths === 1 ? "selected" : ""}>Cada 1 mes</option><option value="2" ${c?.periodMonths === 2 ? "selected" : ""}>Cada 2 meses</option></select></div>
-            <button class="btn-primary" type="submit">${isEdit ? "Guardar cambios" : "Agregar compromiso"}</button>
-            ${isEdit ? `<button type="button" class="btn-small btn-ghost" style="color:#ff6961;" onclick="deleteCommitment('${c.id}')">Eliminar compromiso</button>` : ""}
-          </form>
-        `;
+        card.innerHTML = `<div class="modal-header"><h3 class="modal-title">${isEdit ? "Editar compromiso" : "Nuevo compromiso"}</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="submitCommitment(event, '${c ? c.id : ""}')" style="display:flex;flex-direction:column;gap:12px;"><div class="field"><label>Concepto</label><input class="form-control" type="text" required name="title" value="${c ? escapeHtml(c.title) : ""}" /></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" value="${c ? c.amount : ""}" /></div><div class="field"><label>¿Tiene fecha definida?</label><select class="form-control" name="hasDate" id="hasDateSelect" onchange="toggleCommitFields()"><option value="yes" ${hasDate ? "selected" : ""}>Sí, con fecha</option><option value="no" ${!hasDate ? "selected" : ""}>Sin fecha</option></select></div><div class="field" id="dueDateField" style="display:${hasDate ? "flex" : "none"};"><label>Fecha</label><input class="form-control" type="date" name="dueDate" value="${c?.dueDate || presetDate}" /></div><div class="field"><label>Recurrencia</label><select class="form-control" name="kind" id="commitKindSelect" onchange="toggleCommitFields()"><option value="one_time" ${kind === "one_time" ? "selected" : ""}>Puntual</option><option value="recurring" ${kind === "recurring" ? "selected" : ""}>Recurrente</option></select></div><div class="field" id="periodField" style="display:${kind === "recurring" ? "flex" : "none"};"><label>Periodicidad</label><select class="form-control" name="periodMonths"><option value="1" ${c?.periodMonths === 1 ? "selected" : ""}>Cada 1 mes</option><option value="2" ${c?.periodMonths === 2 ? "selected" : ""}>Cada 2 meses</option></select></div><button class="btn-primary" type="submit">${isEdit ? "Guardar cambios" : "Agregar compromiso"}</button>${isEdit ? `<button type="button" class="btn-small btn-ghost" style="color:#ff6961;" onclick="deleteCommitment('${c.id}')">Eliminar compromiso</button>` : ""}</form>`;
       } else if (mode === "payCommitment") {
         const c = state.commitments.find((item) => item.id === extra.id);
         if (!c) return;
@@ -1919,14 +1634,12 @@
       sec.style.display = acc && acc.type === "credit" ? "flex" : "none";
       updateMsiPreview();
     }
-
     function toggleMsiMonthsField() {
       const isMsi = document.getElementById("paymentPlanSelect")?.value === "msi";
       const box = document.getElementById("msiMonthsField");
       if (box) box.style.display = isMsi ? "flex" : "none";
       updateMsiPreview();
     }
-
     function updateMsiPreview() {
       const hint = document.getElementById("msiPreviewHint");
       const acc = (state.accounts || []).find((a) => a.id === document.getElementById("expenseAccountSelect")?.value);
@@ -1935,41 +1648,33 @@
       const plan = document.getElementById("paymentPlanSelect")?.value || "single";
       const months = Math.max(2, Number(document.getElementById("msiMonthsSelect")?.value || 6));
       const c0 = getCreditCardCycleInfo(acc, todayISO(), 0);
-      hint.textContent = plan === "msi"
-        ? `≈ ${formatMoney(amt / months)}/mes × ${months}. 1er pago ${formatDMY(c0.dueDate)}.`
-        : `Corte ${formatDMY(c0.cutDate)} • Pago ${formatDMY(c0.dueDate)}.`;
+      hint.textContent = plan === "msi" ? `≈ ${formatMoney(amt / months)}/mes × ${months}. 1er pago ${formatDMY(c0.dueDate)}.` : `Corte ${formatDMY(c0.cutDate)} • Pago ${formatDMY(c0.dueDate)}.`;
     }
-
     function toggleCreditFields(selectId, boxId) {
       const box = document.getElementById(boxId);
       if (box) box.style.display = document.getElementById(selectId)?.value === "credit" ? "flex" : "none";
     }
-
     function togglePartialModeOption(currentAmt) {
       const val = Number(document.getElementById("payAmountInput")?.value || 0);
       const box = document.getElementById("lessAmountModeField");
       if (box) box.style.display = val > 0 && val < currentAmt ? "flex" : "none";
     }
-
     function selectExpenseMode(mode) {
       document.getElementById("expenseModeInput").value = mode;
       document.getElementById("choice-var").classList.toggle("selected-var", mode === "expense");
       document.getElementById("choice-esc").classList.toggle("selected-esc", mode === "esencial");
     }
-
     function selectEsencialOp(op) {
       document.getElementById("esencialOpInput").value = op;
       document.getElementById("choice-add").classList.toggle("selected-add", op === "add");
       document.getElementById("choice-sub").classList.toggle("selected-sub", op === "sub");
     }
-
     function toggleCommitFields() {
       const hasDate = document.getElementById("hasDateSelect")?.value === "yes";
       const kind = document.getElementById("commitKindSelect")?.value;
       document.getElementById("dueDateField").style.display = hasDate ? "flex" : "none";
       document.getElementById("periodField").style.display = kind === "recurring" ? "flex" : "none";
     }
-
     function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
     function closeModalOnBackdrop(e) { if (e.target.id === "modalBackdrop") closeModal(); }
     function selectUser(name) { saveDeviceUser(name); closeModal(); renderAll(); showFeedback(`✓ Perfil: ${name}`); }
@@ -2001,7 +1706,6 @@
         const title = String(fd.get("title")).trim();
         const acc = state.accounts.find((a) => a.id === fd.get("accountId"));
         if (!acc || amount <= 0) return;
-
         if (acc.type === "credit") {
           const plan = String(fd.get("paymentPlan") || "single");
           const months = Math.max(2, Number(fd.get("msiMonths") || 6));
@@ -2013,7 +1717,6 @@
           await persistState({ message: `✓ Cargo en ${acc.name}`, variant: "warn" });
           return;
         }
-
         acc.balance = Number(acc.balance) - amount;
         if (mode === "esencial") state.esencialBudget = Math.max(0, Number(state.esencialBudget || 0) - amount);
         pushHistory({ type: mode === "esencial" ? "esencial" : "expense", title, amount, accountId: acc.id, accountName: acc.name });
@@ -2045,7 +1748,6 @@
         const dueDate = hasDate ? String(fd.get("dueDate") || todayISO()) : "";
         const kind = String(fd.get("kind"));
         const periodMonths = kind === "recurring" ? Number(fd.get("periodMonths") || 1) : null;
-
         if (editId) {
           const idx = state.commitments.findIndex((c) => c.id === editId);
           if (idx !== -1) state.commitments[idx] = { ...state.commitments[idx], title, amount, hasDate, dueDate, kind, periodMonths };
@@ -2054,7 +1756,7 @@
           if (hasDate) { homeCalMonth = dueDate.slice(0, 7); selectedHomeDay = dueDate; }
         }
         closeModal();
-        await persistState({ message: `✓ Compromiso guardado`, variant: "warn" });
+        await persistState({ message: "✓ Compromiso guardado", variant: "warn" });
       });
     }
 
@@ -2069,9 +1771,7 @@
       const c = state.commitments.find((item) => item.id === id);
       if (!c || !c.paused) return;
       const curToday = todayISO();
-      if (c.hasDate && c.dueDate && c.dueDate < curToday && c.kind === "recurring") {
-        c.dueDate = computeNextCycleDate(c.dueDate, c.periodMonths || 1, curToday);
-      }
+      if (c.hasDate && c.dueDate && c.dueDate < curToday && c.kind === "recurring") c.dueDate = computeNextCycleDate(c.dueDate, c.periodMonths || 1, curToday);
       c.paused = false;
       await persistState({ message: `▶ Activado: ${c.title}` });
     }
@@ -2091,7 +1791,6 @@
         const acc = state.accounts.find((a) => a.id === fd.get("accountId"));
         const c = state.commitments.find((item) => item.id === id);
         if (!acc || !c || amount <= 0) return;
-
         const curAmt = Number(c.amount || 0);
         const isPartial = amount < curAmt && String(fd.get("lessMode") || "partial") === "partial";
         acc.balance = Number(acc.balance) - amount;
@@ -2099,7 +1798,6 @@
           const cardAcc = state.accounts.find((a) => a.id === c.creditCardId);
           if (cardAcc) cardAcc.balance = Math.max(0, Number(cardAcc.balance || 0) - amount);
         }
-
         if (isPartial) {
           c.amount = Math.max(0.01, Number((curAmt - amount).toFixed(2)));
           c.paid = false;
@@ -2110,7 +1808,7 @@
           pushHistory({ type: "commitment", title: `Pago: ${c.title}`, amount, accountId: acc.id, accountName: acc.name });
         }
         closeModal();
-        await persistState({ message: `✓ Pago registrado` });
+        await persistState({ message: "✓ Pago registrado" });
       });
     }
 
@@ -2125,7 +1823,7 @@
         if (cardAcc) cardAcc.balance = Number(cardAcc.balance || 0) + refund;
       }
       c.paid = false; c.lastPaidCycle = null; c.nextCycleDate = null;
-      await persistState({ message: `✓ Pago deshecho`, variant: "warn" });
+      await persistState({ message: "✓ Pago deshecho", variant: "warn" });
     }
 
     async function submitTransfer(e) {
@@ -2155,7 +1853,7 @@
         acc.balance = real;
         pushHistory({ type: "adjust", title: `${String(fd.get("note") || "Cuadre").trim()} (${acc.name})`, amount: diff, accountId: acc.id, accountName: acc.name });
         closeModal();
-        await persistState({ message: `✓ Cuadre aplicado` });
+        await persistState({ message: "✓ Cuadre aplicado" });
       });
     }
 
@@ -2173,7 +1871,7 @@
           acc.dueDay = Math.max(1, Math.min(28, Number(fd.get("dueDay") || 5)));
         }
         closeModal();
-        await persistState({ message: `✓ Cuenta actualizada` });
+        await persistState({ message: "✓ Cuenta actualizada" });
       });
     }
 
@@ -2181,7 +1879,7 @@
       if (!confirm("¿Eliminar esta cuenta?")) return;
       state.accounts = state.accounts.filter((a) => a.id !== id);
       closeModal();
-      await persistState({ message: `✓ Cuenta eliminada`, variant: "warn" });
+      await persistState({ message: "✓ Cuenta eliminada", variant: "warn" });
     }
 
     async function submitAccount(e) {
@@ -2197,7 +1895,7 @@
         }
         state.accounts.push(acc);
         closeModal();
-        await persistState({ message: `✓ Cuenta creada` });
+        await persistState({ message: "✓ Cuenta creada" });
       });
     }
 
@@ -2205,15 +1903,10 @@
       const h = (state.history || []).find((item) => item.id === id);
       if (!h || !canUndoHistoryItem(h) || !confirm("¿Deshacer este movimiento?")) return;
       const amt = Number(h.amount || 0);
-      if (h.type === "income") {
+      if (h.type === "income") { const acc = state.accounts.find((a) => a.id === h.accountId); if (acc) acc.balance = Number(acc.balance) - amt; }
+      else if (h.type === "expense" || h.type === "esencial") {
         const acc = state.accounts.find((a) => a.id === h.accountId);
-        if (acc) acc.balance = Number(acc.balance) - amt;
-      } else if (h.type === "expense" || h.type === "esencial") {
-        const acc = state.accounts.find((a) => a.id === h.accountId);
-        if (acc) {
-          if (acc.type === "credit") { acc.balance = Math.max(0, Number(acc.balance) - amt); revertCycleAllocations(acc, h.cycleAllocations, h.date); }
-          else acc.balance = Number(acc.balance) + amt;
-        }
+        if (acc) { if (acc.type === "credit") { acc.balance = Math.max(0, Number(acc.balance) - amt); revertCycleAllocations(acc, h.cycleAllocations, h.date); } else acc.balance = Number(acc.balance) + amt; }
         if (h.type === "esencial") state.esencialBudget = Number(state.esencialBudget || 0) + amt;
       } else if (h.type === "transfer") {
         const f = state.accounts.find((a) => a.id === h.fromAccountId);
@@ -2221,31 +1914,28 @@
         if (f && t) { f.balance = Number(f.balance) + amt; t.balance = Number(t.balance) - amt; }
       }
       state.history = state.history.filter((item) => item.id !== id);
-      await persistState({ message: `✓ Deshecho`, variant: "warn" });
+      await persistState({ message: "✓ Deshecho", variant: "warn" });
     }
 
     async function deleteHistoryItem(id) {
       if (!confirm("¿Borrar del historial sin tocar saldos?")) return;
       state.history = state.history.filter((h) => h.id !== id);
-      await persistState({ message: `✓ Eliminado`, variant: "warn" });
+      await persistState({ message: "✓ Eliminado", variant: "warn" });
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
+    function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     Object.assign(window, {
       openModal, closeModal, closeModalOnBackdrop, hideFeedback, switchTab,
       setHomeCommitView, setHistoryView, shiftHomeCalendar, selectHomeDay,
-      selectHistoryDay, toggleAccountHistory, jumpToTodayCommitments,
-      setCommitTab, goToPausedCommitments, onHistoryFilterChange, renderHistory,
-      selectUser, selectExpenseMode, selectEsencialOp, toggleCommitFields,
-      toggleCreditFields, onExpenseAccountChange, toggleMsiMonthsField,
-      updateMsiPreview, togglePartialModeOption, submitIncome, submitExpense,
-      submitEsencialBudget, submitCommitment, pauseCommitment, resumeCommitment,
-      deleteCommitment, submitPayCommitment, undoPayCommitment, submitTransfer,
-      submitAdjustAccount, submitEditAccount, deleteAccount, submitAccount,
-      undoHistoryItem, deleteHistoryItem, logoutApp
+      selectHistoryDay, jumpToTodayCommitments, setCommitTab, goToPausedCommitments,
+      onHistoryFilterChange, renderHistory, selectUser, selectExpenseMode,
+      selectEsencialOp, toggleCommitFields, toggleCreditFields, onExpenseAccountChange,
+      toggleMsiMonthsField, updateMsiPreview, togglePartialModeOption, submitIncome,
+      submitExpense, submitEsencialBudget, submitCommitment, pauseCommitment,
+      resumeCommitment, deleteCommitment, submitPayCommitment, undoPayCommitment,
+      submitTransfer, submitAdjustAccount, submitEditAccount, deleteAccount,
+      submitAccount, undoHistoryItem, deleteHistoryItem, logoutApp
     });
 
     populateMonthFilter();
