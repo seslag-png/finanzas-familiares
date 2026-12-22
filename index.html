@@ -209,23 +209,8 @@
     .coverage-pill.tight { background: var(--warn-soft); color: var(--warn); }
     .coverage-pill.deficit { background: var(--danger-soft); color: #ff6961; }
 
-    .free-money { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 10px; }
+    .free-money { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 12px; }
     .free-money.negative { color: #ff6961; }
-
-    .coverage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-
-    .cov-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .cov-label { font-size: 0.69rem; color: var(--muted); }
-    .cov-val { font-size: 0.92rem; font-weight: 700; }
 
     .paused-notice {
       display: flex;
@@ -319,6 +304,16 @@
     .esencial-title { font-size: 0.88rem; font-weight: 700; color: #e9d5ff; }
     .esencial-sub { font-size: 0.74rem; color: var(--muted); }
     .esencial-amount { font-size: 1.06rem; font-weight: 700; }
+
+    .esencial-hero-ring {
+      background: var(--surface-2);
+      border: 1px solid rgba(191, 90, 242, 0.28);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
     .actions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 
@@ -445,7 +440,7 @@
     .cal-dot.paused { background: var(--warn); }
     .cal-dot.neutral { background: var(--muted); }
 
-    /* Tarjetas bancarias */
+    /* Tarjetas bancarias y billete de efectivo */
     .bank-card {
       position: relative;
       overflow: hidden;
@@ -471,6 +466,36 @@
 
     .bank-card > * { position: relative; z-index: 1; }
     .bank-card:active { transform: scale(0.99); }
+
+    .bank-card.cash-bill {
+      background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #0d4f4a 100%) !important;
+      border: 1px solid rgba(153, 246, 228, 0.35);
+      border-radius: 16px;
+    }
+
+    .bank-card.cash-bill::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1.5px dashed rgba(204, 251, 241, 0.35);
+      border-radius: 11px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cash-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(204, 251, 241, 0.55);
+      background: rgba(0, 0, 0, 0.18);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #ccfbf1;
+      flex-shrink: 0;
+    }
 
     .bank-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .bank-name { font-size: 0.98rem; font-weight: 700; color: #fff; }
@@ -757,19 +782,8 @@
           </div>
           <div class="free-money" id="freeMoneyVal">$0.00</div>
 
-          <div class="coverage-row">
-            <div class="cov-box">
-              <span class="cov-label">Sin pausados (activo)</span>
-              <span class="cov-val" id="covActiveVal">$0.00</span>
-            </div>
-            <div class="cov-box">
-              <span class="cov-label">Con pausados (estrés)</span>
-              <span class="cov-val" id="covPausedVal">$0.00</span>
-            </div>
-          </div>
-
           <button class="paused-notice hidden" id="pausedNoticeBtn" onclick="goToPausedCommitments()">
-            <span id="pausedNoticeText">⏸ 0 compromisos pausados</span>
+            <span id="pausedNoticeText">⏸ Hay compromisos pausados</span>
             <span>Ver →</span>
           </button>
 
@@ -789,7 +803,7 @@
           <div id="balanceChartContainer"></div>
           <div class="chart-legend">
             <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Saldo</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Activos</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Comp. + Esencial</span>
             <span class="legend-item"><i class="legend-dot" style="background:#ff9f0a;"></i>Con pausados</span>
             <span class="chart-hint">Toca para ampliar</span>
           </div>
@@ -1008,7 +1022,12 @@
       return { familyMembers: [...MEMBERS], esencialBudget: 0, accounts: [], commitments: [], history: [] };
     }
 
+    function isCashAccount(a) {
+      return a.type === "cash" || (a.name || "").toLowerCase().includes("efectivo");
+    }
+
     function getAccountCardColor(a) {
+      if (isCashAccount(a)) return "#0f766e";
       if (a.cardColor && /^#[0-9a-fA-F]{6}$/.test(a.cardColor)) return a.cardColor;
       const nm = (a.name || "").toLowerCase();
       if (nm.includes("santander")) return "#c8102e";
@@ -1016,11 +1035,80 @@
       if (nm.includes("bbva")) return "#1973b8";
       if (nm.includes("plata")) return "#ff6a00";
       if (nm.includes("azteca")) return "#1b8a3b";
-      if (nm.includes("efectivo") || a.type === "cash") return "#0f766e";
       if (nm.includes("nu")) return "#820ad1";
       if (nm.includes("revolut")) return "#3f3f46";
       if (a.type === "savings") return "#166534";
       return a.type === "credit" ? "#072146" : "#27272a";
+    }
+
+    function renderAccountVisualCard(a, options = {}) {
+      const { clickable = false, cycleCommit = null, curToday = todayISO() } = options;
+      const bg = getAccountCardColor(a);
+      const cash = isCashAccount(a);
+      const typeLabel = { cash: "Efectivo", bank: "TDD / Banco", savings: "Ahorro", credit: "Crédito" };
+      const clickAttr = clickable ? `onclick="openModal('accountDetail', { id: '${a.id}' })"` : "";
+
+      if (a.type === "credit") {
+        const debt = Number(a.balance || 0);
+        const limit = Number(a.creditLimit || 0);
+        const cycle = getCreditCardCycleInfo(a, curToday, 0);
+        const span = Math.max(1, daysBetweenISO(cycle.cutDate, cycle.dueDate) || 20);
+        const elapsed = Math.max(0, Math.min(span, daysBetweenISO(cycle.cutDate, curToday) || 0));
+        const pct = Math.round((elapsed / span) * 100);
+        const toAvoidInterest = cycleCommit ? Number(cycleCommit.amount || 0) : debt;
+
+        return `
+          <div class="bank-card" style="background:${bg};" ${clickAttr}>
+            <div class="bank-top">
+              <div>
+                <div class="bank-name">${escapeHtml(a.name)}</div>
+                <div class="bank-sub">Corte ${a.cutDay || 15} • Pago ${a.dueDay || 5}${limit > 0 ? ` • Disp ${formatMoney(Math.max(0, limit - debt))}` : ""}</div>
+              </div>
+              <div class="card-chip"></div>
+            </div>
+            <div class="bank-bal">${formatMoney(debt)}</div>
+            <div class="cycle-track"><div class="cycle-fill" style="width:${pct}%"></div></div>
+            <div class="bank-bottom">
+              <div class="bank-sub">Sin intereses: <strong>${formatMoney(toAvoidInterest)}</strong></div>
+              <span class="bank-badge">TDC</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (cash) {
+        return `
+          <div class="bank-card cash-bill" ${clickAttr}>
+            <div class="bank-top">
+              <div>
+                <div class="bank-name">${escapeHtml(a.name)}</div>
+                <div class="bank-sub">Billete / Efectivo</div>
+              </div>
+              <div class="cash-seal">$</div>
+            </div>
+            <div class="bank-bottom">
+              <div class="bank-bal">${formatMoney(a.balance)}</div>
+              <span class="bank-badge">Efectivo</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="bank-card" style="background:${bg};" ${clickAttr}>
+          <div class="bank-top">
+            <div>
+              <div class="bank-name">${escapeHtml(a.name)}</div>
+              <div class="bank-sub">${typeLabel[a.type] || a.type}</div>
+            </div>
+            <div class="card-chip"></div>
+          </div>
+          <div class="bank-bottom">
+            <div class="bank-bal">${formatMoney(a.balance)}</div>
+            <span class="bank-badge">${a.type === "savings" ? "Ahorro" : "TDD"}</span>
+          </div>
+        </div>
+      `;
     }
 
     let state = defaultState();
@@ -1334,18 +1422,26 @@
       svg.onpointermove = (e) => { if (e.buttons === 1 || e.pointerType === "touch") updateZoomScrub(e.clientX); };
     }
 
-    function renderEsencialArc(summary) {
+    function buildEsencialArcSvg(summary, size = 46, strokeW = 4, fontSize = 0) {
       const totalPool = Math.max(1, summary.esencialProtected + summary.esencialUsedMonth);
       const ratio = Math.max(0, Math.min(1, summary.esencialProtected / totalPool));
-      const r = 18, c = 2 * Math.PI * r;
+      const pct = Math.round(ratio * 100);
+      const r = (size / 2) - strokeW - 1;
+      const c = 2 * Math.PI * r;
       const dash = (ratio * c * 0.75).toFixed(1);
       const track = (c * 0.75).toFixed(1);
-      document.getElementById("esencialArcContainer").innerHTML = `
-        <svg width="46" height="46" viewBox="0 0 46 46">
-          <circle cx="23" cy="23" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="4" stroke-dasharray="${track} ${c}" stroke-linecap="round" transform="rotate(135 23 23)" />
-          <circle cx="23" cy="23" r="${r}" fill="none" stroke="#bf5af2" stroke-width="4" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(135 23 23)" />
+      const center = size / 2;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          <circle cx="${center}" cy="${center}" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="${strokeW}" stroke-dasharray="${track} ${c}" stroke-linecap="round" transform="rotate(135 ${center} ${center})" />
+          <circle cx="${center}" cy="${center}" r="${r}" fill="none" stroke="#bf5af2" stroke-width="${strokeW}" stroke-dasharray="${dash} ${c}" stroke-linecap="round" transform="rotate(135 ${center} ${center})" />
+          ${fontSize > 0 ? `<text x="${center}" y="${center + 4}" text-anchor="middle" fill="#f3e8ff" font-size="${fontSize}" font-weight="700">${pct}%</text>` : ""}
         </svg>
       `;
+    }
+
+    function renderEsencialArc(summary) {
+      document.getElementById("esencialArcContainer").innerHTML = buildEsencialArcSvg(summary, 46, 4, 0);
       document.getElementById("esencialUsedSub").textContent = `Ocupado este mes: ${formatMoney(summary.esencialUsedMonth)}`;
     }
 
@@ -1358,23 +1454,17 @@
       const pill = document.getElementById("coveragePill");
       pill.classList.remove("tight", "deficit");
       if (s.covActive < 0) { pill.classList.add("deficit"); pill.textContent = "Cobertura corta"; }
-      else if (s.covPaused < 0) { pill.classList.add("tight"); pill.textContent = "Pausados justos"; }
+      else if (s.covPaused < 0) { pill.classList.add("tight"); pill.textContent = "Hay compromisos pausados"; }
       else pill.textContent = "Cobertura OK";
-
-      const covActEl = document.getElementById("covActiveVal");
-      covActEl.textContent = formatMoney(s.covActive);
-      covActEl.className = `cov-val ${s.covActive < 0 ? "neg" : "pos"}`;
-
-      const covPauEl = document.getElementById("covPausedVal");
-      covPauEl.textContent = formatMoney(s.covPaused);
-      covPauEl.className = `cov-val ${s.covPaused < 0 ? "neg" : ""}`;
 
       document.getElementById("dueBadgeVal").textContent = s.pendingCount === 1 ? "1 pendiente" : `${s.pendingCount} pendientes`;
 
       const pausedNoticeBtn = document.getElementById("pausedNoticeBtn");
       if (s.pausedCount > 0) {
         pausedNoticeBtn.classList.remove("hidden");
-        document.getElementById("pausedNoticeText").textContent = s.pausedCount === 1 ? `⏸ 1 pausado (${formatMoney(s.pausedMoney)})` : `⏸ ${s.pausedCount} pausados (${formatMoney(s.pausedMoney)})`;
+        document.getElementById("pausedNoticeText").textContent = s.pausedCount === 1
+          ? `⏸ Hay compromisos pausados (1 • ${formatMoney(s.pausedMoney)})`
+          : `⏸ Hay compromisos pausados (${s.pausedCount} • ${formatMoney(s.pausedMoney)})`;
       } else pausedNoticeBtn.classList.add("hidden");
 
       document.getElementById("subtab-paused").textContent = `Pausados (${s.pausedCount})`;
@@ -1499,53 +1589,12 @@
         return;
       }
       const curToday = todayISO();
-      const typeLabel = { cash: "Efectivo", bank: "TDD / Banco", savings: "Ahorro", credit: "Crédito" };
 
       listEl.innerHTML = state.accounts.map((a) => {
-        const bg = getAccountCardColor(a);
-        if (a.type === "credit") {
-          const debt = Number(a.balance || 0);
-          const limit = Number(a.creditLimit || 0);
-          const cycle = getCreditCardCycleInfo(a, curToday, 0);
-          const span = Math.max(1, daysBetweenISO(cycle.cutDate, cycle.dueDate) || 20);
-          const elapsed = Math.max(0, Math.min(span, daysBetweenISO(cycle.cutDate, curToday) || 0));
-          const pct = Math.round((elapsed / span) * 100);
-          const cycleCommit = (state.commitments || []).find((c) => c.isCardCycle && c.creditCardId === a.id && !c.paid);
-          const toAvoidInterest = cycleCommit ? Number(cycleCommit.amount || 0) : debt;
-
-          return `
-            <div class="bank-card" style="background:${bg};" onclick="openModal('accountDetail', { id: '${a.id}' })">
-              <div class="bank-top">
-                <div>
-                  <div class="bank-name">${escapeHtml(a.name)}</div>
-                  <div class="bank-sub">Corte ${a.cutDay || 15} • Pago ${a.dueDay || 5}${limit > 0 ? ` • Disp ${formatMoney(Math.max(0, limit - debt))}` : ""}</div>
-                </div>
-                <div class="card-chip"></div>
-              </div>
-              <div class="bank-bal">${formatMoney(debt)}</div>
-              <div class="cycle-track"><div class="cycle-fill" style="width:${pct}%"></div></div>
-              <div class="bank-bottom">
-                <div class="bank-sub">Sin intereses: <strong>${formatMoney(toAvoidInterest)}</strong></div>
-                <span class="bank-badge">TDC</span>
-              </div>
-            </div>
-          `;
-        }
-        return `
-          <div class="bank-card" style="background:${bg};" onclick="openModal('accountDetail', { id: '${a.id}' })">
-            <div class="bank-top">
-              <div>
-                <div class="bank-name">${escapeHtml(a.name)}</div>
-                <div class="bank-sub">${typeLabel[a.type] || a.type}</div>
-              </div>
-              <div class="card-chip"></div>
-            </div>
-            <div class="bank-bottom">
-              <div class="bank-bal">${formatMoney(a.balance)}</div>
-              <span class="bank-badge">${a.type === "savings" ? "Ahorro" : a.type === "cash" ? "Efectivo" : "TDD"}</span>
-            </div>
-          </div>
-        `;
+        const cycleCommit = a.type === "credit"
+          ? (state.commitments || []).find((c) => c.isCardCycle && c.creditCardId === a.id && !c.paid)
+          : null;
+        return renderAccountVisualCard(a, { clickable: true, cycleCommit, curToday });
       }).join("");
     }
 
@@ -1796,7 +1845,7 @@
           <div id="zoomDayLabel" style="font-size:0.8rem; color:var(--muted);">Día ${dNow} (${formatMonthLabel(currentMonthStr())}) • Desliza sobre la gráfica</div>
           <div class="scrub-stats">
             <div class="scrub-box"><span>Saldo</span><strong id="zoomBalVal" style="color:#0a84ff;">${formatMoney(lastChartData.series[dNow - 1])}</strong></div>
-            <div class="scrub-box"><span>Activos</span><strong id="zoomActVal" style="color:#30d158;">${formatMoney(lastChartData.refActive)}</strong></div>
+            <div class="scrub-box"><span>Comp. + Esencial</span><strong id="zoomActVal" style="color:#30d158;">${formatMoney(lastChartData.refActive)}</strong></div>
             <div class="scrub-box"><span>Con pausados</span><strong id="zoomPauVal" style="color:#ff9f0a;">${formatMoney(lastChartData.refPaused)}</strong></div>
           </div>
           <div id="zoomChartWrap" style="background:var(--surface-2); border:1px solid var(--border); border-radius:16px; padding:10px;">
@@ -1804,7 +1853,7 @@
           </div>
           <div class="chart-legend">
             <span class="legend-item"><i class="legend-dot" style="background:#0a84ff;"></i>Saldo</span>
-            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Activos</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#30d158;"></i>Comp. + Esencial</span>
             <span class="legend-item"><i class="legend-dot" style="background:#ff9f0a;"></i>Con pausados</span>
           </div>
         `;
@@ -1816,6 +1865,9 @@
       if (mode === "accountDetail") {
         const acc = state.accounts.find((a) => a.id === extra.id);
         if (!acc) return;
+        const cycleCommit = acc.type === "credit"
+          ? (state.commitments || []).find((c) => c.isCardCycle && c.creditCardId === acc.id && !c.paid)
+          : null;
         const tx = (state.history || [])
           .filter((h) => h.accountId === acc.id || h.fromAccountId === acc.id || h.toAccountId === acc.id)
           .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
@@ -1825,7 +1877,7 @@
             <h3 class="modal-title">${escapeHtml(acc.name)}</h3>
             <button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button>
           </div>
-          <div class="bank-bal" style="color:${acc.type === "credit" ? "#ff6961" : acc.type === "savings" ? "#30d158" : "#f5f5f7"};">${formatMoney(acc.balance)}</div>
+          ${renderAccountVisualCard(acc, { clickable: false, cycleCommit, curToday: todayISO() })}
           <div class="btn-row-actions">
             <button class="btn-small btn-secondary" onclick="openModal('adjustAccount', { id: '${acc.id}' })">Cuadrar</button>
             <button class="btn-small btn-secondary" onclick="openModal('editAccount', { id: '${acc.id}' })">Editar</button>
@@ -1833,7 +1885,18 @@
           <div class="section-title">Movimientos</div>
           ${tx.length ? tx.map((h) => {
             const isIn = h.type === "income" || h.toAccountId === acc.id || (h.type === "adjust" && h.amount > 0);
-            return `<div class="item-row"><div class="item-main"><div class="item-title">${escapeHtml(h.title)}${h.msiMonths > 1 ? ` • ${h.msiMonths} MSI` : ""}</div><div class="item-meta"><span>${formatDMY(h.date)}</span><span>• ${escapeHtml(h.by || "")}</span></div></div><div class="item-amount ${isIn ? "pos" : "neg"}">${isIn ? "+" : "-"}${formatMoney(h.amount)}</div></div>`;
+            return `
+              <div class="item-row">
+                <div class="item-main">
+                  <div class="item-title">${escapeHtml(h.title)}${h.msiMonths > 1 ? ` • ${h.msiMonths} MSI` : ""}</div>
+                  <div class="item-meta">
+                    <span class="pill ${h.type === "esencial" ? "pill-esencial" : "pill-user"}">${escapeHtml(h.by || deviceUser)}</span>
+                    <span>${formatDMY(h.date)}</span>
+                  </div>
+                </div>
+                <div class="item-amount ${isIn ? "pos" : "neg"}">${isIn ? "+" : "-"}${formatMoney(h.amount)}</div>
+              </div>
+            `;
           }).join("") : `<div class="empty-state">Sin movimientos en esta cuenta.</div>`}
         `;
       } else if (mode === "user") {
@@ -1843,8 +1906,27 @@
       } else if (mode === "expense") {
         card.innerHTML = `<div class="modal-header"><h3 class="modal-title">- Registrar gasto</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><form onsubmit="submitExpense(event)" style="display:flex;flex-direction:column;gap:12px;"><input type="hidden" name="expenseMode" id="expenseModeInput" value="expense" /><div class="type-toggle-grid"><div class="type-choice selected-var" id="choice-var" onclick="selectExpenseMode('expense')"><strong>Variable</strong><span>Dinero libre o TDC</span></div><div class="type-choice" id="choice-esc" onclick="selectExpenseMode('esencial')"><strong>Esencial</strong><span>${formatMoney(state.esencialBudget)}</span></div></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" id="expenseAmountInput" oninput="updateMsiPreview()" /></div><div class="field"><label>Concepto</label><input class="form-control" type="text" required name="title" /></div><div class="field"><label>Cuenta / Tarjeta</label><select class="form-control" name="accountId" id="expenseAccountSelect" required onchange="onExpenseAccountChange()">${accountOptionsHtml({ excludeSavings: true })}</select></div><div id="creditMsiSection" style="display:none;flex-direction:column;gap:10px;"><div class="field"><label>Plan TDC</label><select class="form-control" name="paymentPlan" id="paymentPlanSelect" onchange="toggleMsiMonthsField()"><option value="single">Contado (1 ciclo)</option><option value="msi">MSI</option></select></div><div class="field" id="msiMonthsField" style="display:none;"><label>Meses</label><select class="form-control" name="msiMonths" id="msiMonthsSelect" onchange="updateMsiPreview()"><option value="3">3</option><option value="6" selected>6</option><option value="9">9</option><option value="12">12</option><option value="18">18</option><option value="24">24</option></select></div><div class="helper-hint" id="msiPreviewHint"></div></div><button class="btn-primary" type="submit">Registrar gasto</button></form>`;
       } else if (mode === "esencialBudget") {
-        const used = computeSummary().esencialUsedMonth;
-        card.innerHTML = `<div class="modal-header"><h3 class="modal-title">Presupuesto esencial</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div><div class="helper-hint">Disponible: <strong>${formatMoney(state.esencialBudget)}</strong> • Ocupado este mes: <strong>${formatMoney(used)}</strong></div><form onsubmit="submitEsencialBudget(event)" style="display:flex;flex-direction:column;gap:12px;"><input type="hidden" name="opMode" id="esencialOpInput" value="add" /><div class="type-toggle-grid"><div class="type-choice selected-add" id="choice-add" onclick="selectEsencialOp('add')"><strong>Sumar (+)</strong><span>Apartar</span></div><div class="type-choice" id="choice-sub" onclick="selectEsencialOp('sub')"><strong>Restar (-)</strong><span>Liberar</span></div></div><div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" /></div><button class="btn-primary" type="submit">Aplicar</button></form>`;
+        const s = computeSummary();
+        card.innerHTML = `
+          <div class="modal-header"><h3 class="modal-title">Presupuesto esencial</h3><button class="btn-small btn-secondary" onclick="closeModal()">Cerrar</button></div>
+          <div class="esencial-hero-ring">
+            ${buildEsencialArcSvg(s, 96, 8, 18)}
+            <div style="display:flex; flex-direction:column; gap:4px;">
+              <div style="font-size:0.74rem; color:var(--muted);">Disponible apartado</div>
+              <div style="font-size:1.45rem; font-weight:700; color:#f3e8ff;">${formatMoney(s.esencialProtected)}</div>
+              <div style="font-size:0.76rem; color:var(--muted);">Ocupado este mes: <strong style="color:var(--text);">${formatMoney(s.esencialUsedMonth)}</strong></div>
+            </div>
+          </div>
+          <form onsubmit="submitEsencialBudget(event)" style="display:flex;flex-direction:column;gap:12px;">
+            <input type="hidden" name="opMode" id="esencialOpInput" value="add" />
+            <div class="type-toggle-grid">
+              <div class="type-choice selected-add" id="choice-add" onclick="selectEsencialOp('add')"><strong>Sumar (+)</strong><span>Apartar</span></div>
+              <div class="type-choice" id="choice-sub" onclick="selectEsencialOp('sub')"><strong>Restar (-)</strong><span>Liberar</span></div>
+            </div>
+            <div class="field"><label>Monto (MXN)</label><input class="form-control" type="number" step="0.01" min="0.01" required name="amount" /></div>
+            <button class="btn-primary" type="submit">Aplicar</button>
+          </form>
+        `;
       } else if (mode === "commitment" || mode === "editCommitment") {
         const isEdit = mode === "editCommitment";
         const c = isEdit ? state.commitments.find((item) => item.id === extra.id) : null;
@@ -2236,3 +2318,4 @@
   </script>
 </body>
 </html>
+```[cite: 41]
